@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Tax planner · British Columbia</title>
+<style>
+
+:root{--ink:#172f30;--sub:#5e7072;--teal:#087664;--light:#eaf6f1;--line:#dfe7e4;--bg:#f4f7f5;--deep:#103f39;--blue:#597dd1;--sand:#e6b059;--jade:#43b593}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.45 'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,select,input{color:inherit;font:inherit;font-variant-numeric:inherit}
+[hidden]{display:none!important}
+button,select,summary{cursor:pointer}
+button{border:0;background:transparent;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;transition:background .15s,color .15s}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #32ab99;outline-offset:3px}
+i{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;flex-shrink:0}
+svg{display:block}
+h2,h3,p{margin:0}h2{font-size:17px;line-height:1.35;letter-spacing:-.42px;font-weight:660}
+h3{font-size:14px;font-weight:640;letter-spacing:-.16px}
+b,strong{font-weight:650}
+a,.link,.green{color:var(--teal)}
+a{text-underline-offset:3px}
+.link{font-size:12.5px;gap:5px;white-space:nowrap}
+.link:hover,a:hover,.plain:hover{color:#014e42;text-decoration:underline;text-underline-offset:3px}
+.link svg{width:15px;height:15px}
+.wrap{max-width:1328px;width:94%;margin-inline:auto}
+header,nav{background:white;border-bottom:1px solid var(--line)}
+.bar,.brand,.province,#tabs,.row,.year,#status,.plain>span,.brandLink,.flag,.footRow,.check,.buttons,.acctTitle,.offer,.sample,footer{display:flex;align-items:center}
+.bar{height:74px;gap:13px}
+.brand{font-size:22px;letter-spacing:-.95px;font-weight:700;gap:11px;color:#113e37}
+.province{padding-left:20px;border-left:1px solid var(--line);gap:6px;color:var(--sub);margin-left:7px;font-size:13px}
+.spacer{flex:1}
+#status{font-size:12px;gap:6px;color:var(--sub);margin-right:12px}
+#status i{color:var(--teal)}
+.year,.outline,.primary,.mini{border:1px solid #d6e0db;border-radius:9px;background:white;font-size:13px;font-weight:600;line-height:1.2;min-height:38px;gap:8px;padding:0 13px}
+.year{position:relative;padding:0}
+.year>i{position:absolute;pointer-events:none;left:12px}
+.year>i:last-child{left:auto;right:9px}
+.year select{appearance:none;padding:0 31px 0 37px;height:36px;cursor:pointer;border:none;background:none;border-radius:inherit;font-weight:630}
+.mini{min-height:30px;padding:0 7px;font-size:12px;color:#48605d}
+.outline:hover,.year:hover,.mini:hover,#menu button:hover,.close:hover{background:var(--bg)}
+.primary{background:var(--teal);border-color:var(--teal);color:#fff;white-space:nowrap}
+.primary:hover{background:#065c50}
+.dropdown{position:relative}
+#menu{position:absolute;right:0;top:45px;z-index:10;border:1px solid var(--line);box-shadow:0 9px 30px #0f372618;background:white;padding:6px;width:214px;border-radius:12px}
+#menu button{font-size:13px;font-weight:550;padding:11px;gap:10px;justify-content:flex-start;width:100%;border-radius:7px}
+#menu hr{margin:5px 6px}
+#tabs{gap:32px;overflow:auto;scrollbar-width:none}
+#tabs button{white-space:nowrap;gap:8px;height:53px;position:relative;color:#617372;font-size:14px;font-weight:550;letter-spacing:-.15px;padding:0 2px}
+#tabs button.active,#tabs button:hover{color:var(--teal)}
+#tabs button.active:after{content:"";position:absolute;height:3px;bottom:0;left:0;right:0;background:var(--teal);border-radius:3px 3px 0 0}
+main{display:grid;grid-template-columns:minmax(298px,25.8%) minmax(0,1fr);gap:22px;align-items:start;padding:25px 0 0}
+.card{background:#fff;padding:23px 25px;border-radius:16px;border:1px solid var(--line);box-shadow:0 2px 3px #1a372905;min-width:0}
+.row,.sample,footer,.offer{justify-content:space-between;gap:8px}
+#sidebar{padding:23px;position:sticky;top:16px}
+.sample{margin-top:16px;background:#f1f6f4;border-radius:8px;color:#48645d;font-size:12px;font-weight:550;padding:8px 11px}
+.sample button{font-size:12px}
+hr,.rule{height:1px;background:var(--line);border:0;margin:20px 0}
+.money{display:flex;align-items:center;position:relative;background:#fff;border:1px solid #d4dfdb;border-radius:8px;min-width:0;transition:border-color .15s}
+.money:hover{border-color:#9bb8af}
+.money:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px #0e8c7119}
+.money span{color:#70827f;position:absolute;left:11px;pointer-events:none;font-size:14px;font-weight:460}
+.money input{border:0;outline:0;background:none;padding:8px 10px 8px 25px;min-width:0;width:100%;font-weight:565;text-align:right;line-height:1.4;height:38px}
+input::placeholder{font-size:12px;font-weight:400;color:#788984}
+.field{margin-top:14px;display:block;min-width:0}
+.field>span:first-child{display:block;margin:0 0 6px;font-weight:565;font-size:13px}
+#salaryBox .field{margin-top:18px}
+#salaryBox .money{border-radius:10px;background:#fafcfb}
+#salaryBox .money span{font-size:21px;left:15px;color:#3c5b53}
+#salaryBox input{height:52px;text-align:left;font-size:25px;font-weight:650;letter-spacing:-.7px;padding-left:34px}
+#incomeDetails summary{font-size:12.5px;color:var(--teal);padding-top:12px;font-weight:540}
+summary{font-weight:590;font-size:13px;color:#3b5552;padding-top:14px}
+summary::marker{color:var(--teal)}
+#contributions{margin-top:14px;display:grid;gap:11px}
+.lineField{display:grid;grid-template-columns:1fr minmax(115px,48%);gap:8px;align-items:center;font-weight:610;font-size:13.5px}
+.lineField .money input{height:37px}
+.acctTitle{gap:9px;white-space:nowrap}
+.icbox{display:inline-flex;width:31px;height:31px;border-radius:9px;align-items:center;justify-content:center;background:#e5f5ee;color:#097a60}
+.rr{background:#ebf0fc;color:#446cc3}.tf{background:#f0edfb;color:#7b5aba}.dc{background:#fff3df;color:#a9731c}.don{background:#fbecea;color:#bd6256}
+.totalLine{margin-top:15px;font-size:13px;color:var(--sub)}
+.totalLine b{color:var(--ink);font-size:15px}
+.footRow{margin-top:10px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+.plain{width:100%;font-size:13.5px;justify-content:start}
+.plain span{gap:8px}
+.plain .green{margin-left:auto}
+#content,.panel{min-width:0;display:grid;gap:19px;grid-template-columns:minmax(0,1fr)}
+.hero{background:linear-gradient(107deg,#103b36,#10463f 60%,#115448);position:relative;overflow:hidden;border-radius:17px;display:grid;grid-template-columns:1.1fr 1fr 1fr;align-items:center;padding:28px 0;min-height:156px;color:#fff}
+.hero>div{position:relative;min-width:0;padding:0 clamp(18px,2.45vw,38px);border-right:1px solid #ffffff2b}
+.hero>div:last-child{border:0}
+.hero>div>span,.hero small{display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:500;color:#e3f1ec}
+.hero small{font-size:12.5px;font-weight:410;color:#c2d9d1}
+.hero strong{display:block;font-size:clamp(29px,2.55vw,38px);line-height:1.25;font-weight:620;letter-spacing:-1.25px;margin:6px 0}
+#saved{color:#bcf4a4}
+.info{color:#c5ded5}.info svg{width:15px;height:15px}
+#scenery{position:absolute;right:0;bottom:0;height:100%;width:52%;pointer-events:none}
+.duo,.fields,.numbers,.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}
+.duo{grid-template-columns:1fr 1fr}
+.duo>.card{display:flex;flex-direction:column}
+.duo .row:first-child{min-height:30px}
+.ringWrap{flex:1;display:grid;place-items:center;margin:12px auto 15px;position:relative}
+.ringWrap>svg{width:165px;height:165px;transform:rotate(-90deg)}
+.centre{position:absolute;text-align:center;line-height:1.4}
+.centre small{display:block;font-size:12px;color:var(--sub)}
+.centre b{font-size:22px;letter-spacing:-.85px}
+.legend{display:grid;gap:7px;font-size:13px}
+.legend>div{display:grid;align-items:center;grid-template-columns:9px 1fr auto auto;gap:9px}
+.legend .share{color:var(--sub);width:49px;text-align:right;font-size:12px}
+.dot{width:9px;height:9px;background:var(--c);border-radius:3px;display:inline-block;flex-shrink:0}
+.jumbo{font-size:40px;line-height:1.25;font-weight:640;letter-spacing:-1.45px;color:var(--deep);margin-top:19px}
+#rateparts{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub);margin-top:3px;flex-wrap:wrap}
+#rateparts span{display:flex;align-items:center;gap:6px}
+#bandView{margin:28px 0 3px}
+#bandView .row{font-size:13px;color:var(--sub)}
+#bandView b{color:var(--ink);font-size:15px}
+.track{height:10px;background:#e8efed;border-radius:20px;position:relative;margin:13px 0 9px}
+.fill{background:#239e80;border-radius:20px;height:100%;position:relative}
+.fill:after{display:block;content:"";width:12px;height:12px;background:#0f6e5e;border-radius:100%;box-shadow:0 0 0 3px white,0 0 0 4px #0e796a52;position:absolute;top:-1px;right:-6px}
+#bandView .ticks{font-size:12px}
+.bracketCard .rule{margin:22px 0 15px}
+#distances{display:grid;gap:15px;flex:1;align-content:space-evenly}
+.dist{display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center}
+.dist b{font-size:16px;letter-spacing:-.4px}
+.dist small{font-size:12px;color:var(--sub);display:block;margin-top:2px}
+.dist strong{font-size:13px;font-weight:570}
+.dist .icbox{border-radius:50%}
+.scroll{overflow:auto;margin-top:17px}
+table{border-collapse:collapse;text-align:right;white-space:nowrap;width:100%;font-size:13.5px}
+th{color:var(--sub);background:#f4f7f6;font-size:12px;font-weight:550}
+th,td{padding:11px 12px;border-bottom:1px solid #e6ece9}
+tr:last-child td{border-bottom:none}
+td:first-child,th:first-child{text-align:left}
+th:first-child{border-radius:7px 0 0 7px}
+th:last-child{border-radius:0 7px 7px 0}
+td:first-child{font-weight:530}
+td .acctTitle .icbox{width:26px;height:26px}
+tr.hl td{color:#086853;background:#eaf7f1;font-weight:640}
+.impact details{margin-top:8px;border-top:1px solid var(--line)}
+.lede,.note,#method p,#consequence{font-size:13.5px;line-height:1.6;color:var(--sub);margin-top:10px}
+.note{font-size:12.5px;margin-top:12px}
+.lede b,.note b,.call b{color:var(--ink)}
+.muted{font-size:12px;color:var(--sub)}
+.fields{gap:4px 16px}
+.block{margin-top:21px;border-top:1px solid var(--line);padding-top:19px}
+.block .note{margin:7px 0 0}
+.tag{color:var(--teal);font-size:12.5px;font-weight:600;background:var(--light);padding:5px 9px;border-radius:6px}
+.call,.offer,#warnings,#feedback{background:#edf7f3;color:#26554b;border-radius:10px;padding:14px 17px;font-size:13px;line-height:1.6;margin-top:17px}
+.offer strong{font-size:25px;display:block;letter-spacing:-.6px}
+#feedback,#warnings{margin:0}
+#warnings{background:#fff5e2;color:#795114;border:1px solid #efdfb7}
+#warnings div+div{margin-top:4px}
+#feedback{border:1px solid #c9e6dd}
+.numbers{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;gap:0;padding:17px 0;background:#f4f8f6;border-radius:11px}
+.numbers>div{padding:0 18px;font-size:12.5px;color:#49615e;border-right:1px solid var(--line)}
+.numbers>div:last-child{border:none}
+.numbers b{display:block;font-size:clamp(17px,1.55vw,23px);letter-spacing:-.45px;color:var(--deep);margin-top:3px;overflow-wrap:anywhere}
+.check{gap:8px;margin-top:16px;font-weight:580;cursor:pointer}
+.check input{width:17px;height:17px;accent-color:var(--teal);margin:0}
+#giftStrip .track{display:flex;overflow:hidden;height:13px}
+#giftStrip .row{font-size:12.5px;color:var(--sub)}
+#giftStrip .dot{margin-right:6px}
+#giftStrip{margin:22px 0}
+footer{padding:22px 0 30px;color:var(--sub);font-size:12px}
+dialog{border:1px solid #dfe7e4;box-shadow:0 18px 90px #001c1930;max-width:min(610px,93vw);max-height:84vh;padding:25px 28px;border-radius:17px;color:var(--ink)}
+dialog::backdrop{background:#0d27285c}
+#confirm{width:425px}
+#method h3{margin-top:21px}
+#method a{display:inline-block;margin:6px 12px 0 0;font-size:13px}
+.close{font-size:23px;width:30px;height:30px;border-radius:7px}
+.buttons{justify-content:flex-end;gap:12px;margin-top:18px}
+@media(max-height:810px){#sidebar{position:static}}
+@media(max-width:1160px){
+.wrap{width:95%}main{gap:16px;grid-template-columns:282px minmax(0,1fr)}
+.card,#sidebar{padding:19px}.duo,#content,.panel{gap:15px}.hero>div{padding:0 22px}.hero{min-height:142px;padding:24px 0}
+.duo h2{font-size:16px}#tabs{gap:25px}.legend>div{gap:7px}.dist{gap:7px}.dist b{font-size:15px}.dist strong{font-size:12.5px}
+}
+@media(max-width:1020px){
+.duo{grid-template-columns:minmax(0,1fr)}.allocation{display:grid!important;grid-template-columns:40% minmax(0,1fr);gap:13px}.allocation>.row,.allocation>.note{grid-column:1/-1}.legend{align-content:center}.hero>div{padding:0 15px}.hero strong{font-size:26px}
+.bar{gap:10px}.province{font-size:12px;padding-left:12px;margin-left:2px}#status{margin-right:0}
+}
+@media(max-width:890px){
+#status,.xwide{display:none}.hero strong{font-size:23px}.hero small,.hero>div>span{font-size:12px}.hero>div{padding:0 12px}
+#tabs{gap:19px}#tabs button{font-size:13.5px;gap:6px}.ringWrap>svg{width:138px;height:138px}.centre b{font-size:18px}.legend .share{display:none}.legend>div{grid-template-columns:9px 1fr auto}
+.numbers>div{padding:0 10px}
+}
+@media(max-width:785px){
+.wrap{width:93%}.bar{height:62px}main{display:flex;flex-direction:column;padding-top:14px;gap:14px}#sidebar{position:static;width:100%;display:grid;gap:12px 17px;grid-template-columns:1fr 1fr}
+#content{width:100%}#sidebar>div,#sidebar>button,#sidebar>details{grid-column:1/-1}
+#sidebar #salaryBox,#sidebar #incomeDetails{grid-column:auto;align-self:end}#incomeDetails[open]{grid-column:1/-1}
+#incomeDetails summary{padding:8px 0}#salaryBox .field,.sample,#contributions{margin:0}
+#salaryBox input{height:41px;font-size:20px}#sidebar hr{display:none}
+#contributions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}.totalLine,.footRow{margin-top:0}
+#sidebar .plain{border-top:1px solid var(--line);padding-top:10px}.hero{min-height:117px;padding:18px 0}.hero>div{padding:0 17px}
+#tabs{width:100%;padding:0 3.5%;gap:22px}#tabs button{height:48px}nav{position:sticky;top:0;z-index:5}#tabs{justify-content:space-evenly}
+.hero strong{font-size:26px}.ringWrap>svg{width:155px;height:155px}.legend .share{display:block}.legend>div{grid-template-columns:9px 1fr auto auto}
+.province{display:none}.brand{font-size:19px;gap:8px}.brand svg{width:31px}
+footer{flex-wrap:wrap}#sidebar #giftField .lineField{grid-template-columns:1fr 45%}
+}
+@media(min-width:541px) and (max-width:630px){#tabs{gap:8px;padding-inline:2%}#tabs button{font-size:12px;gap:4px}} @media(max-width:540px){
+#tabs{padding:0 2%;gap:2px;justify-content:space-between}#tabs button{flex-direction:column;gap:3px;font-size:11px;line-height:1.1;height:54px;letter-spacing:-.35px}#tabs button svg{height:17px}#file{white-space:nowrap}.bar{gap:7px}.bar .outline{padding:0 9px;gap:4px}.brand{font-size:18px}.year>i:first-child,.bar .outline>i:first-child{display:none}.year select{padding:0 27px 0 10px}
+.lineField{display:block}.lineField .acctTitle{margin:0 0 5px;font-size:12px}.lineField .icbox{width:22px;height:22px;border-radius:6px}.lineField svg{width:14px}
+.lineField .money input,.money input{height:39px;font-size:16px}.card,#sidebar{padding:16px;border-radius:13px}
+#contributions{gap:10px 14px}#sidebar #giftField .lineField{display:grid;grid-template-columns:1fr calc(50% - 7px)}#giftField .acctTitle{margin:0}
+#sidebar #salaryBox,#sidebar #incomeDetails{grid-column:1/-1}#incomeDetails summary{padding:0}#sidebar{gap:11px}
+.hero{display:flex;flex-wrap:wrap;padding:14px 0;gap:12px 0;border-radius:13px}
+.hero>div{width:50%}.hero>div:first-of-type{width:100%;border:0;border-bottom:1px solid #ffffff29;padding-bottom:11px;display:grid;grid-template-columns:1fr auto;align-items:end}
+.hero>div:first-of-type>span{grid-column:1/-1}.hero strong{margin:3px 0;font-size:23px}.hero>div:first-of-type strong{font-size:29px;margin-bottom:0}
+.hero small{padding-bottom:3px}
+.allocation{display:flex!important;gap:5px}.ringWrap{margin:10px auto}.legend{gap:8px}
+.fields{grid-template-columns:1fr}.numbers{padding:0 14px;display:block}.numbers>div{display:flex;align-items:center;justify-content:space-between;border:none;padding:10px 0;gap:6px;border-bottom:1px solid var(--line)}.numbers b{font-size:17px;margin-top:0}.offer{flex-wrap:wrap}
+th,td{font-size:12px;padding:10px 8px}h2{font-size:16px}.tag{font-size:11px}.lede{font-size:13px}
+}
+@media(max-width:365px){#tabs button{font-size:10px}.brand{font-size:16px}.brand svg{width:26px}#file{font-size:12px}.dist{grid-template-columns:1fr auto}.dist .icbox{display:none}.hero>div{padding:0 11px}.hero strong{font-size:20px}.link{font-size:12px}} @media print{
+@page{margin:12mm}body{background:#fff;font-size:12px;print-color-adjust:exact}.wrap{width:100%}#status,nav,#sidebar,.dropdown,button,#feedback,.panel:not(#overview),.impact details,footer button{display:none!important}main{display:block;padding-top:12px}.bar{height:48px}#overview{display:grid!important}.duo{grid-template-columns:1fr 1fr}.allocation{display:flex!important}.hero{min-height:100px}.card{break-inside:avoid;padding:14px}.legend>div{font-size:12px}th,td{padding:6px;font-size:12px}.jumbo{font-size:30px}#bandView{margin-top:15px}.hero strong{font-size:26px}
+}
+
+</style></head><body>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103f39"/><path d="M8 26V19L13 16V26Z" fill="#96dace"/><path d="M16 26V13L21 10V26Z" fill="#f5fef6"/><path d="M24 26V9L29 6V26Z" fill="#b9ef8b"/></svg>Tax planner</div>
+  <div class="province"><i data-i="pin"></i>British Columbia</div>
+  <div class="spacer"></div><span id="status"></span>
+  <label class="year"><i data-i="calendar"></i><select aria-label="Tax year" id="year"><option>2026</option><option>2027</option></select><i data-i="chev"></i></label>
+  <div class="dropdown"><button class="outline" id="file" aria-haspopup="true" aria-expanded="false"><i data-i="folder"></i>Plan<span class="xwide"> options</span><i data-i="chev"></i></button>
+    <div id="menu" hidden>
+      <button data-act="save"><i data-i="down"></i>Export plan (.json)</button>
+      <button data-act="load"><i data-i="up"></i>Import plan</button>
+      <button data-act="print"><i data-i="printer"></i>Print summary</button>
+      <button data-act="help"><i data-i="book"></i>Method &amp; sources</button>
+      <hr><button data-act="example"><i data-i="example"></i>Load example</button>
+      <button data-act="clear"><i data-i="reset"></i>Clear this year</button>
+    </div>
+  </div>
+  <input hidden type="file" id="import" accept=".json,application/json">
+</div></header>
+<nav><div class="wrap" id="tabs" aria-label="Planning sections"></div></nav>
+<main class="wrap">
+  <aside class="card" id="sidebar">
+    <div class="row"><h2>Plan inputs</h2><button class="link" data-act="clear" id="reset">Reset</button></div>
+    <div id="sampleInfo" class="sample" hidden>Example plan <button class="link" data-act="clear">Start fresh <i data-i="arrow"></i></button></div>
+    <div id="salaryBox"></div>
+    <details id="incomeDetails"><summary id="moreIncome">Other income &amp; deductions</summary>
+      <div id="otherFields"></div>
+      <p class="note">Use fully taxable income such as interest. Other deductions reduce net income. The related expenses are outside this cash budget.</p>
+    </details>
+    <hr>
+    <div class="row"><h3>Annual contributions</h3><button class="link" data-go="accounts">Limits <i data-i="arrow"></i></button></div>
+    <div id="contributions"></div>
+    <div class="row totalLine"><span>Your savings</span><b id="own"></b></div>
+    <hr>
+    <div id="giftField"></div>
+    <div class="row footRow"><span id="giftSmall"></span><button class="link" data-go="donations">Plan a gift <i data-i="arrow"></i></button></div>
+    <hr>
+    <button class="row plain" data-go="credits"><span><i data-i="ticket"></i>Other tax credits</span><span class="green" id="sideCredits"></span><i data-i="right"></i></button>
+  </aside>
+  <div id="content">
+    <section class="hero" aria-label="Estimated annual results">
+      <svg id="scenery" viewBox="0 0 510 175" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div><span>After-tax income</span><strong id="take"></strong><small id="takeMonth"></small></div>
+      <div><span>Income tax</span><strong id="tax"></strong><small id="effective"></small></div>
+      <div><span>Tax savings <button data-act="help" class="info" aria-label="How tax savings are calculated"><i data-i="info"></i></button></span><strong id="saved"></strong><small>vs. baseline</small></div>
+    </section>
+    <div id="feedback" role="status" hidden></div>
+    <div id="warnings" hidden></div>
+    <section id="overview" class="panel">
+      <div class="duo">
+        <article class="card allocation">
+          <div class="row"><h2>Income breakdown</h2><select class="mini" id="period" aria-label="Breakdown period"><option value="1">Annual</option><option value="12">Monthly</option></select></div>
+          <div class="ringWrap" id="ring"></div>
+          <div class="legend" id="legend"></div>
+        </article>
+        <article class="card bracketCard">
+          <div class="row"><h2>Marginal bracket rate</h2><button data-go="brackets" class="link">All brackets <i data-i="arrow"></i></button></div>
+          <div class="jumbo" id="marginal"></div><div id="rateparts"></div>
+          <div id="bandView"></div>
+          <div class="rule"></div><div id="distances"></div>
+        </article>
+      </div>
+      <article class="card impact"><div class="row"><h2>Impact of your plan</h2><button class="link" data-act="help">How it works <i data-i="info"></i></button></div>
+        <div id="comparison"></div>
+        <details><summary>Tax calculation details</summary><div id="math"></div></details>
+      </article>
+    </section>
+    <section id="accounts" class="panel" hidden>
+      <article class="card">
+        <div class="row"><h2>Registered accounts</h2><span class="muted">Annual · CAD</span></div>
+        <p class="lede">Enter your deposits in Plan inputs. Set your available room here, before those deposits. Blank limits are unverified.</p>
+        <div id="accountsTable"></div>
+        <div class="call" id="nextSaving"></div>
+      </article>
+      <article class="card"><h2>Contribution room &amp; claims</h2>
+        <p class="lede">Check your CRA statements and recent transactions. Enter only eligible contributions, excluding transfers. A blank claim uses the full amount available in this model.</p>
+        <div id="accountFields"></div>
+      </article>
+      <article class="card"><h2>Workplace pension</h2><p class="lede">A DCPP is a registered defined contribution pension plan. Your eligible contributions usually appear in T4 box 20. Employer deposits increase your savings separately.</p>
+        <div class="fields" id="pensionFields"></div>
+        <div id="pensionNote" class="call"></div>
+        <p class="note">The estimate uses salary as earned income and both deposits as the pension adjustment unless you supply T4 box 52. Check the plan’s own cap. The adjustment affects next year’s RRSP room.</p>
+      </article>
+    </section>
+    <section id="brackets" class="panel" hidden>
+      <article class="card">
+        <div class="row"><h2>Tax bracket targets</h2><div class="tag" id="tIncome"></div></div>
+        <p class="lede">Only the income within each band is taxed at that rate. Use deductions to lower taxable income. Ordinary tax credits change tax payable without moving you between brackets.</p>
+        <div id="targets"></div><div class="call" id="bonus"></div>
+      </article>
+      <article class="card">
+        <div class="row"><h2>Test a deduction</h2><button class="link" data-act="zeroSim">Reset test</button></div>
+        <p class="lede">Try an extra eligible deduction without changing your plan. Pick a lower threshold in the table below to test it here.</p>
+        <div id="simBox"></div><div id="trial" class="numbers"></div>
+        <p class="note">Assumes enough deduction room. Actual savings reflect credit changes and may differ from the bracket rate.</p>
+      </article>
+      <article class="card"><div class="row"><h2>Income tax brackets</h2><select id="scope" class="mini" aria-label="Tax bracket schedule"><option value="both">Combined</option><option value="f">Federal</option><option value="b">B.C.</option></select></div>
+        <div id="tierTable"></div>
+        <p class="note">The highlighted row contains your last dollar of taxable income. The next band starts one cent above its upper limit. Rates exclude CPP, EI and changes in credit eligibility.</p>
+      </article>
+    </section>
+    <section id="credits" class="panel" hidden>
+      <article class="card"><div class="row"><h2>Tax credits</h2><span class="tag" id="creditSum"></span></div>
+        <p class="lede">Basic personal amounts, the Canada employment amount, base CPP, EI and the B.C. tax reduction are automatic. Add claims below only if you qualify.</p>
+        <div class="numbers" id="creditStats"></div>
+        <p class="note">Amounts above show the change from these extra credits, before donations. Non-refundable credits stop at zero tax for each government. Refundable credits can still be paid out.</p>
+      </article>
+      <article class="card"><h2>Claims to check</h2><div id="commonFields"></div></article>
+      <article class="card"><div class="row"><h2>B.C. renter’s tax credit</h2><span id="rentResult" class="tag"></span></div>
+        <p class="lede">Check if you lived in B.C. at year-end and paid eligible rent for at least six months. You must be 19 or older, married or common-law, or a parent. Only one partner can claim. <a href="https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/renters-tax-credit" target="_blank" rel="noopener noreferrer">Check exclusions ↗</a></p>
+        <label class="check"><input id="rent" type="checkbox">I qualify and will claim this credit</label>
+        <div class="fields" id="renterFields"></div><div class="call" id="rentHelp"></div>
+      </article>
+      <article class="card"><h2>Other credits</h2>
+        <p class="lede">Enter the final credit dollars from your worksheets, after applying any rates and income tests. For example, enter $140 for a $1,000 amount at 14%. Avoid duplicating claims above or donations.</p>
+        <div class="fields" id="customFields"></div>
+        <p class="note">Check for disability, caregiver and spouse amounts, the Canada training credit, the Canada workers benefit and B.C. training credits. Check income limits again after changing your plan. <a target="_blank" rel="noopener noreferrer" href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses.html">Find credits ↗</a></p>
+      </article>
+    </section>
+    <section id="donations" class="panel" hidden>
+      <article class="card"><div class="row"><h2>Charitable giving</h2><span class="tag" id="giftLabel"></span></div>
+        <p class="lede">For eligible cash gifts with official receipts, the first $200 claimed earns up to 19.6% in ordinary combined credits. The portion above $200 usually earns 45.8%. Higher rates can apply at the top brackets.</p>
+        <div id="giftStats" class="numbers"></div><div id="giftStrip"></div>
+        <div id="receiptBox"></div><div id="receiptNote" class="call"></div>
+      </article>
+      <article class="card"><h2>Suggested donation</h2>
+        <p class="lede"><b>To keep the most cash, give $0 in new donations.</b> A tax credit only offsets part of a gift. If you want to give, set your maximum cost after tax and the planner will find the most tax relief within that budget.</p>
+        <div id="budgetBox"></div>
+        <div class="offer" id="suggestion"></div>
+        <p class="note">This is a total annual target. The calculation uses eligible older receipts first, then finds the smallest new gift that achieves the maximum tax saving within your budget. It stops when further gifts yield no additional relief.</p>
+      </article>
+      <article class="card"><h2>Compare annual gifts</h2><p class="lede">Each row replaces your planned new gift. Prior receipts stay the same. Savings reflect how much tax you can actually offset.</p><div id="giftTable"></div>
+        <p class="note">Ordinary gifts are generally claimable up to 75% of net income. Unclaimed amounts can usually carry forward for five years from the gift year. Review expiry dates and whether both credits can be used. Gifts do not lower your tax bracket.</p>
+      </article>
+    </section>
+  </div>
+</main>
+<footer class="wrap"><span id="footerLabel"></span><button data-act="help" class="link"><i data-i="book"></i>Assumptions &amp; sources</button></footer>
+<dialog id="help"><div class="row"><h2>Assumptions &amp; sources</h2><button class="close" data-act="close" aria-label="Close">×</button></div><div id="method"></div></dialog>
+<dialog id="confirm"><h2 id="question"></h2><p id="consequence"></p><div class="buttons"><button class="outline" data-act="cancel">Cancel</button><button class="primary" data-act="accept" id="proceed">Continue</button></div></dialog>
+<script>
+
+'use strict';
+// All calculations use annual CAD. Tax bands are lower bounds and decimal rates.
+const BC=[[0,.056],[50363,.077],[100728,.105],[115648,.1229],[140430,.147],[190405,.168],[265545,.205]];
+const RULES={
+  2026:{f:[[0,.14],[58523,.205],[117045,.26],[181440,.29],[258482,.33]],bpa:16452,low:14829,cea:1501,ympe:74600,yampe:85000,base:.0495,eiMax:68900,ei:.0163,mp:35390,tf:7000,rr:33810,next:35390,med:2890},
+  2027:{f:[[0,.14],[60044,.205],[120088,.26],[186157,.29],[265203,.33]],bpa:16879,low:15214,cea:1540,ympe:76700,yampe:87400,base:.0475,eiMax:70800,ei:.0164,mp:36390,tf:7500,rr:35390,next:36390,med:2965}
+};
+const {min,max,round,abs}=Math, pos=x=>max(0,x), clamp=(x,a,b)=>min(b,max(a,x)), cents=x=>Math.round((x+1e-9)*100)/100;
+const empty=()=>({salary:0,other:0,misc:0,withheld:null,fh:0,rr:0,tf:0,dc:0,employer:0,pa:null,fhRoom:8000,rrRoom:null,tfRoom:null,fhPrev:0,rrPrev:0,fhClaim:null,rrClaim:null,rrLimit:null,don:0,old:0,budget:0,tuF:0,tuB:0,student:0,medical:0,buyer:0,rent:false,partner:0,rentFloor:66189,extraF:0,extraB:0,refF:0,refB:0,sim:0,example:false});
+const sample=()=>({...empty(),salary:92000,fh:8000,rr:5000,tf:3500,dc:3000,don:500,budget:500,example:true});
+const amountAt=(x,t,i)=>pos(min(x,t[i+1]?.[0]??Infinity)-t[i][0]);
+const progressive=(x,t)=>t.reduce((sum,[_,r],i)=>sum+amountAt(x,t,i)*r,0);
+function interval(x,t){
+  // At an exact boundary use the rate on the last dollar, and show the next cent separately.
+  const i=max(0,t.findLastIndex(row=>x>row[0]));
+  const [lo,rate]=t[i], hi=t[i+1]?.[0]??Infinity;
+  return {i,lo,hi,rate,down:cents(x-lo),up:hi===Infinity?Infinity:cents(hi-x)};
+}
+function combined(y){
+  const f=RULES[y].f;
+  return [...new Set([...f,...BC].map(a=>a[0]))].sort((a,b)=>a-b).map(l=>[l,interval(l+1,f).rate+interval(l+1,BC).rate]);
+}
+function earnings(s,y){
+  const r=RULES[y], gross=cents(s.salary+s.other), pensionable=pos(min(s.salary,r.ympe)-3500);
+  const base=cents(pensionable*r.base), extra=cents(pensionable*.01)+cents(pos(min(s.salary,r.yampe)-r.ympe)*.04);
+  const ei=cents(min(s.salary,r.eiMax)*r.ei);
+  const fhMax=min(s.fh,s.fhRoom??8000,16000)+s.fhPrev,rrMax=min(s.rr,s.rrRoom??Infinity)+s.rrPrev;
+  const eligibleF=min(40000,fhMax), eligibleR=min(s.rrLimit??Infinity,rrMax);
+  const fh=cents(min(eligibleF,s.fhClaim??Infinity)),rr=cents(min(eligibleR,s.rrClaim??Infinity));
+  const dcMax=cents(min(s.salary*.18,r.mp)),dc=min(s.dc,pos(dcMax-s.employer));
+  const personal=cents(s.fh+s.rr+s.tf+s.dc), deduct=cents(fh+rr+dc+s.misc);
+  const taxable=cents(pos(gross-extra-deduct));
+  return {gross,base,extra:cents(extra),ei,cpp:cents(base+extra),pay:cents(base+extra+ei),eligibleF,eligibleR,fh,rr,dc,dcMax,personal,deduct,taxable};
+}
+function taxBase(s,y){
+  const p=earnings(s,y), x=p.taxable,r=RULES[y];
+  const bpa=r.bpa-(r.bpa-r.low)*clamp((x-r.f[3][0])/(r.f[4][0]-r.f[3][0]),0,1);
+  const fGross=progressive(x,r.f),bGross=progressive(x,BC);
+  const common=p.base+p.ei+s.student;
+  const fBase=bpa+min(s.salary,r.cea)+common+s.tuF+min(s.buyer,10000)+pos(s.medical-min(x*.03,r.med));
+  const bBase=13216+common+s.tuB+pos(s.medical-min(x*.03,2748));
+  const reduction=pos(690-.0356*pos(x-25570));
+  const renter=s.rent?pos(400-.02*pos(x+s.partner-(y===2026?66189:s.rentFloor))):0;
+  const refunds=renter+s.refF+s.refB;
+  const cap=Math.floor((.75*x+1e-8)*100)/100;
+  function quote(receipts){
+    const claim=min(receipts,cap), first=min(claim,200), more=pos(claim-200);
+    const fGift=first*.14+more*.29+min(more,pos(x-r.f[4][0]))*.04;
+    const bGift=first*.056+more*.168+min(more,pos(x-BC[6][0]))*.037;
+    const topup=pos((fBase+first-r.f[1][0])*.14)*.0714;
+    const federal=pos(fGross-.14*fBase-topup-s.extraF-fGift);
+    const provincial=pos(bGross-.056*bBase-s.extraB-bGift-reduction);
+    return {claim,fGift,bGift,topup,federal,provincial,beforeRefund:federal+provincial,tax:federal+provincial-refunds};
+  }
+  const zero=quote(0),past=quote(s.old),q=quote(s.old+s.don);
+  return {...p,...q,quote,zero,past,renter,refunds,bpa,fBase,bBase,reduction,fGross,bGross,cap,
+    take:p.gross-p.pay-q.tax, cash:p.gross-p.pay-q.tax-p.personal-s.don,
+    giftSaving:past.tax-q.tax, allGiftSaving:zero.tax-q.tax, fSaving:zero.federal-q.federal,bSaving:zero.provincial-q.provincial};
+}
+// Find the smallest receipt amount for the same tax outcome and the largest whole-cent gift within the net budget.
+function efficientReceipt(t,receipts){
+  const target=t.quote(receipts).beforeRefund;
+  let a=0,b=round(min(t.cap,receipts)*100);
+  while(a<b){const m=Math.floor((a+b)/2);if(t.quote(m/100).beforeRefund<=target+1e-8)b=m;else a=m+1}
+  return a/100;
+}
+function budgetGift(t,s){
+  const net=g=>g-(t.past.tax-t.quote(s.old+g).tax);
+  let a=0,b=round(pos(t.cap-s.old)*100);
+  while(a<b){const m=Math.ceil((a+b)/2);if(net(m/100)<=s.budget+1e-8)a=m;else b=m-1}
+  const gift=cents(pos(efficientReceipt(t,s.old+a/100)-s.old));
+  return {gift,net:net(gift),saving:gift-net(gift)};
+}
+function bonusTo(s,y,edge){
+  if(!Number.isFinite(edge))return Infinity;
+  let a=0,b=round((edge+2000+s.dc+s.fh+s.fhPrev+s.rr+s.rrPrev+s.misc)*100);
+  while(a<b){const m=Math.floor((a+b)/2);if(earnings({...s,salary:cents(s.salary+m/100)},y).taxable>edge)b=m;else a=m+1}
+  return a/100;
+}
+function analyse(s,y){
+  const t=taxBase(s,y),base=taxBase({...empty(),salary:s.salary,other:s.other},y);
+  const deductions=taxBase({...empty(),salary:s.salary,other:s.other,fh:s.fh,fhClaim:s.fhClaim,fhPrev:s.fhPrev,fhRoom:s.fhRoom,rr:s.rr,rrPrev:s.rrPrev,rrRoom:s.rrRoom,rrClaim:s.rrClaim,rrLimit:s.rrLimit,dc:s.dc,employer:s.employer,misc:s.misc},y);
+  return {t,base,deductions,saved:base.tax-t.tax,creditSaving:deductions.tax-t.zero.tax,tiers:combined(y),band:interval(t.taxable,combined(y))};
+}
+
+
+const $=id=>document.getElementById(id), put=(id,html)=>{$(id).innerHTML=html}, txt=(id,value)=>{$(id).textContent=value};
+const paths={
+ pin:"M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+ calendar:"M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M3 10h18M8 3v4m8-4v4",
+ folder:"M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v10q0 2-2 2H5q-2 0-2-2V7ZM3 10h18",
+ chev:"m6 9 6 6 6-6", right:"m9 6 6 6-6 6",arrow:"M4 12h16m-7-7 7 7-7 7",
+ up:"M12 20V4m-7 7 7-7 7 7",down:"M12 4v16m-7-7 7 7 7-7",
+ printer:"M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1",
+ example:"M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h4",
+ reset:"M3 5v6h6m-6 0a9 9 0 1 1 2.5 7",
+ book:"M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1zM12 6v15",
+ info:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.5",
+ check:"M21 12a9 9 0 1 1-9-9q3 0 5 1.5M8 11.5l4 4L21 6",
+ overview:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+ accounts:"M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h15V8m1 4h-5v4h5z",
+ brackets:"M3 20h18M5 16v-4m7 4V8m7 8V4",
+ credits:"M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h4",
+ ticket:"M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4zM15 7v2m0 3v1m0 3v1",
+ don:"M12 21 4 13C-2 6 6 0 12 7c6-7 14-1 8 6z",
+ fh:"M3 11 12 3l9 8m-16-1v11h5v-7h4v7h5V10",
+ rr:"M3 19h18M4 15l5-5 4 3 7-8m0 0h-6m6 0v6",
+ tf:"M12 21v-8M4 7q8 0 8 8-8 0-8-8ZM20 3q0 10-8 10 0-10 8-10ZM6 21h12",
+ dc:"M4 7h16q1 0 1 1v11q0 1-1 1H4q-1 0-1-1V8q0-1 1-1ZM9 7V4h6v3M3 12q9 4 18 0M12 13v3"
+};
+const icon=(key,size=17)=>'<svg width="'+size+'" height="'+size+'" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[key]+'"/></svg>';
+document.querySelectorAll('[data-i]').forEach(i=>i.innerHTML=icon(i.dataset.i));
+let art='<defs><linearGradient id="fade"><stop stop-color="#a8e7b9" stop-opacity="0"/><stop offset=".72" stop-color="#a8e7b9" stop-opacity=".12"/><stop offset="1" stop-color="#b1f1bf" stop-opacity=".26"/></linearGradient></defs>';
+for(let i=0;i<31;i++){
+  art+='<path d="M-12 '+(150+2.5*i)+' C135 '+(44+i*5.1)+' 177 '+(254+i*2.8)+' 318 '+(143+i*1.7)+' S447 '+(13+i*6.1)+' 525 '+(5+i*5.3)+'" stroke="url(#fade)" fill="none" stroke-width=".85"/>';
+}
+put('scenery',art);
+const groups=[['overview','Overview'],['accounts','Accounts'],['brackets','Tax brackets'],['credits','Tax credits'],['donations','Donations']];
+put('tabs',groups.map(([id,name])=>'<button data-go="'+id+'" aria-controls="'+id+'">'+icon(id==='donations'?'don':id,18)+name+'</button>').join(''));
+const labels={fh:'FHSA',rr:'RRSP',tf:'TFSA',dc:'DCPP',don:'Donations'};
+const names={fh:'First home savings account',rr:'Registered retirement savings plan',tf:'Tax-free savings account',dc:'Defined contribution pension plan',don:'New eligible charitable gifts'};
+const badge=k=>'<span class="acctTitle" title="'+names[k]+'"><span class="icbox '+k+'">'+icon(k,18)+'</span>'+labels[k]+'</span>';
+const moneyBox=(key,title,ph='0')=>'<span class="money"><span aria-hidden="true">$</span><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" data-key="'+key+'" id="in_'+key+'" aria-label="'+title+'" placeholder="'+ph+'"></span>';
+const field=(key,title,ph)=>'<label class="field" id="field_'+key+'"><span>'+title+'</span>'+moneyBox(key,title,ph)+'</label>';
+const line=k=>'<label class="lineField">'+badge(k)+moneyBox(k,labels[k]+(k==='dc'?' employee contribution':k==='don'?' this year':' annual contribution'))+'</label>';
+const fields=(...items)=>items.map(arr=>field(...arr)).join('');
+const block=(name,desc,items)=>'<div class="block"><h3>'+name+'</h3><p class="note">'+desc+'</p><div class="fields">'+fields(...items)+'</div></div>';
+put('salaryBox',field('salary','Gross annual employment income'));
+put('otherFields',fields(['other','Other taxable income'],['misc','Other deductions'],['withheld','Income tax withheld (T4 box 22)','Optional']));
+put('contributions',['fh','rr','tf','dc'].map(line).join(''));
+put('giftField',line('don'));
+put('accountFields',
+  block('FHSA · First home savings account','Room starts at $8,000 in the opening year. Up to $8,000 of unused room can generally carry over. Check the $40,000 lifetime limit and subtract any transfers or prior use from available room.',[['fhRoom','Eligible deposit room','8,000'],['fhPrev','Unclaimed prior deposits'],['fhClaim','Deduction this year','Automatic']])+
+  block('RRSP · Registered retirement savings plan','<span id="rrInfo"></span> Use your personal amounts from the notice of assessment. Contribution room and the deduction limit can differ if you have unclaimed deposits.',[['rrRoom','Available contribution room','Unverified'],['rrLimit','Deduction limit','Unverified'],['rrPrev','Unclaimed prior deposits'],['rrClaim','Deduction this year','Automatic']])+
+  block('TFSA · Tax-free savings account','<span id="tfInfo"></span> Contributions use after-tax cash. Eligible growth and withdrawals are generally tax-free in Canada.',[['tfRoom','Available contribution room','Unverified']]));
+put('pensionFields',fields(['employer','Employer deposits'],['pa','Pension adjustment (box 52)','Estimate']));
+put('simBox',field('sim','Additional deduction to test'));
+put('commonFields',
+  block('Tuition','Check your T2202, Schedule 11 and prior notice of assessment. Use amounts available to claim for yourself, including eligible carryforwards. Federal and provincial amounts can differ.',[['tuF','Federal tuition amount'],['tuB','B.C. tuition amount']])+
+  block('Student loan interest','Enter unclaimed interest paid on qualifying government student loans. Private lines of credit do not qualify.',[['student','Eligible interest paid']])+
+  block('Medical expenses','Use unreimbursed eligible expenses for yourself, a spouse or partner, and dependent children under 18 in a qualifying 12-month period. <span id="medInfo"></span>',[['medical','Eligible expenses before thresholds']])+
+  block('Home buyers’ amount','For a qualifying purchase, usually as a first-time buyer. Only claim your share of the $10,000 federal maximum. Opening an FHSA alone does not qualify.',[['buyer','Your share of the claim amount']]));
+put('renterFields',fields(['partner','Spouse or partner’s adjusted net income'],['rentFloor','2027 phase-out threshold (estimate)']));
+put('customFields',fields(['extraF','Federal · non-refundable'],['extraB','B.C. · non-refundable'],['refF','Federal · refundable'],['refB','B.C. · refundable']));
+put('receiptBox',field('old','Unclaimed eligible receipts from previous years'));
+put('budgetBox',field('budget','Maximum annual cost to you after tax'));
+const moneyFmt=new Intl.NumberFormat('en-CA',{minimumFractionDigits:0,maximumFractionDigits:2});
+const cashFmt=new Intl.NumberFormat('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2});
+const wholeFmt=new Intl.NumberFormat('en-CA',{maximumFractionDigits:0});
+const fmt=(v,exact=false)=>!Number.isFinite(v)?'—':((exact?cents(v):round(v))<0?'−':'')+'$'+(exact?cashFmt:wholeFmt).format(abs(v));
+const dollars=v=>fmt(v,true), short=v=>fmt(v), pct=v=>(100*v).toFixed(2).replace(/\.?0+$/,'')+'%', change=(v)=> (v>0.005?'+':'')+fmt(v,true);
+const dot=c=>'<span class="dot" style="--c:'+c+'"></span>';
+const numRow=arr=>arr.map(([label,value])=>'<div>'+label+'<b>'+value+'</b></div>').join('');
+const table=(head,rows,active=-1)=>'<div class="scroll"><table><thead><tr>'+head.map(e=>'<th scope="col">'+e+'</th>').join('')+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr'+(i===active?' class="hl"':'')+'>'+row.map(e=>'<td>'+e+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+const KEY='bc-annual-tax-planner-v1';
+let year=2026, plans={},page='overview',current, messageTimer,actionPending;
+const isObject=o=>o&&typeof o==='object'&&!Array.isArray(o);
+const LIMIT=99999999.99;
+function sanitise(obj){
+  if(!isObject(obj))throw Error('Invalid values');
+  const s=empty();
+  for(const [k,v] of Object.entries(s)){
+    const val=obj[k];
+    if(typeof v==='boolean'?typeof val!=='boolean':!(v===null&&val===null)&&!(typeof val==='number'&&Number.isFinite(val)&&val>=0&&val<=LIMIT))throw Error('Invalid input');
+    s[k]=typeof val==='number'?cents(val):val;
+  }
+  return s;
+}
+try{
+  const data=JSON.parse(localStorage.getItem(KEY));
+  if(data&&[2026,2027].includes(data.year)&&isObject(data.plans)){
+    year=data.year;
+    for(const y of [2026,2027])if(data.plans[y])plans[y]=sanitise(data.plans[y]);
+  }
+}catch{}
+let s=plans[year]??sample();
+function persist(){
+  plans[year]=s;
+  try{localStorage.setItem(KEY,JSON.stringify({year,plans}));put('status','<i>'+icon('check',16)+'</i>Saved in this browser')}
+  catch{txt('status','Session only · export to save')}
+}
+function tell(msg){
+  clearTimeout(messageTimer);txt('feedback',msg);$('feedback').hidden=false;
+  messageTimer=setTimeout(()=>$('feedback').hidden=true,6500);
+}
+const inputs=Array.from(document.querySelectorAll('[data-key]'));
+function fillInputs(){
+  $('year').value=year;$('rent').checked=s.rent;
+  inputs.forEach(el=>{const val=s[el.dataset.key];el.value=val===null?'':moneyFmt.format(val)});
+  $('incomeDetails').open=!!(s.other||s.misc||s.withheld!==null);
+}
+function navigate(id,scroll=true){
+  page=id;
+  groups.forEach(([k])=>$(k).hidden=k!==page);
+  document.querySelectorAll('#tabs button').forEach(btn=>{let active=btn.dataset.go===id;btn.classList.toggle('active',active);if(active)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current')});
+  render();
+  if(scroll){
+    if(innerWidth<=785){window.scrollTo({top:Math.max(0,$('content').getBoundingClientRect().top+scrollY-62),behavior:'instant'})}
+    else window.scrollTo(0,0);
+  }
+}
+
+
+function checkPlan(t){
+  const issues=[];
+  if(s.fhRoom>16000)issues.push('Ordinary FHSA room is capped at $16,000 in this model. Check your CRA participation room.'); if(s.fh>min(s.fhRoom??8000,16000)||s.fhPrev+min(s.fh,s.fhRoom??8000,16000)>40000)issues.push('FHSA exceeds the modelled room or lifetime ceiling. Check prior deposits. The deduction has been limited.');
+  if(s.rrRoom!==null&&s.rr>s.rrRoom)issues.push('RRSP deposits exceed available room by '+dollars(s.rr-s.rrRoom)+'. Excess deposits are excluded from the deduction.');
+  if(s.rrLimit!==null&&s.rrLimit<min(s.rr,s.rrRoom??Infinity)+s.rrPrev)issues.push('The RRSP deduction is limited to '+dollars(s.rrLimit)+'. Review any unclaimed deposits.');
+  if(s.tfRoom!==null&&s.tf>s.tfRoom)issues.push('TFSA deposits exceed available room by '+dollars(s.tf-s.tfRoom)+'. Review the planned deposit.');
+  if(s.fhClaim>t.eligibleF||s.rrClaim>t.eligibleR)issues.push('A requested deduction exceeds available contributions or the entered limit. Only the eligible amount is used.');
+  if(s.employer+s.dc>t.dcMax+.001)issues.push('DCPP deposits exceed the estimated combined limit of '+dollars(t.dcMax)+'. Check pensionable pay with your employer. The employee deduction has been capped.');
+  if(s.buyer>10000)issues.push('The home buyers’ amount has been capped at $10,000.');
+  if(t.deduct+t.extra>t.gross+.001)issues.push('Deductions exceed income. This estimate stops at zero taxable income. Review whether to defer eligible claims.');
+  if(t.cash<-.005)issues.push('Planned deposits and gifts exceed after-tax income by '+dollars(-t.cash)+'. You would need another source of cash.');
+  if(s.don+s.old>t.cap+.001)issues.push('Total receipts exceed the ordinary donation claim limit of '+dollars(t.cap)+'. Review carryforwards in Donations.');
+  if(t.claim>0&&(t.fGift>t.zero.federal+.01||t.bGift>t.zero.provincial+.01))issues.push('There is too little tax to use all donation credits. Check whether carrying receipts forward would help.');
+  if(s.rent&&year===2027)issues.push('The 2027 renter threshold is an estimate. Update it in Tax credits once confirmed.');
+  if(s.don+s.old>=10000||t.taxable>RULES[year].f[3][0])issues.push('Large gifts or other adjustments can trigger alternative minimum tax. This estimate only covers regular income tax.');
+  $('warnings').hidden=!issues.length;
+  put('warnings',issues.map(x=>'<div>'+x+'</div>').join(''));
+}
+function render(){
+  current=analyse(s,year);
+  const {t,base,saved,creditSaving}=current;
+  $('sampleInfo').hidden=!s.example;$('reset').hidden=s.example;
+  txt('own',moneyExact(t.personal));txt('giftSmall',moneyExact(cents(t.giftSaving))+' tax saving');
+  put('sideCredits',(creditSaving>.005?short(creditSaving):'Review'));
+  txt('moreIncome',s.other||s.misc||s.withheld!==null?'Other income & deductions •':'Other income & deductions');
+  txt('take',short(t.take));txt('takeMonth',short(t.take/12)+' per month');
+  txt('tax',short(t.tax));txt('effective',t.gross?(t.tax/t.gross*100).toFixed(1)+'% effective rate':'No gross income');
+  txt('saved',short(saved));
+  ['take','tax','saved'].forEach((id,i)=>{$(id).title=dollars([t.take,t.tax,saved][i]);$(id).style.fontSize=$(id).textContent.length>10?'clamp(16px,1.7vw,24px)':''});
+  txt('footerLabel','B.C. · '+year+' annual estimate in CAD'+(s.example?' · Example amounts':'')+' · For planning only');
+  checkPlan(t);
+  ({overview:overviewPage,accounts:accountsPage,brackets:bracketsPage,credits:creditsPage,donations:donationsPage})[page](current);
+}
+function overviewPage({t,base,deductions,saved,creditSaving,band}){
+  const divider=Number($('period').value),total=pos(t.cash)+pos(t.tax)+t.personal+s.don+t.pay;
+  const items=[['Cash left',pos(t.cash),'#17675e'],['Your savings',t.personal,'#52c5a2'],['Income tax',pos(t.tax),'#6488dc'],['CPP & EI',t.pay,'#ab98db'],['Donations',s.don,'#efb45e']];
+  let offset=0,arcs='',legend='';
+  const count=items.filter(i=>i[1]>.0001).length;
+  for(const [name,a,col] of items){
+    const part=total?a/total*100:0,sep=count>1?min(.6,part*.25):0;
+    if(part>0)arcs+='<circle cx="90" cy="90" r="76" fill="none" pathLength="100" stroke="'+col+'" stroke-width="22" stroke-dasharray="'+(part-sep)+' 100" stroke-dashoffset="'+(-offset-sep/2)+'"><title>'+name+' · '+dollars(a/divider)+'</title></circle>';
+    offset+=part;
+    legend+='<div>'+dot(col)+'<span>'+name+'</span><b title="'+dollars(a/divider)+'">'+short(a/divider)+'</b><span class="share">'+part.toFixed(1)+'%</span></div>';
+  }
+  const middle=short(abs(t.cash)/divider);
+  put('ring','<svg viewBox="0 0 180 180" role="img" aria-label="Allocation of available income">'+(arcs||'<circle cx="90" cy="90" r="76" fill="none" stroke="#e5edeb" stroke-width="22"/>')+'</svg><div class="centre"><small>'+(t.cash<-.005?'Shortfall':'Cash left')+'</small><b'+(middle.length>8?' style="font-size:16px"':'')+'>'+middle+'</b></div>');
+  put('legend',legend+(t.cash<-.005||t.tax<0?'<p class="note">'+(t.cash<-.005?'Shares use planned outflows. ':'')+(t.tax<0?'Available cash includes net refundable credits of '+dollars(-t.tax/divider)+'.':'')+'</p>':''));
+  txt('marginal',(band.rate*100).toFixed(2)+'%');
+  put('rateparts','<span>'+dot('#17675e')+pct(interval(t.taxable,RULES[year].f).rate)+' federal</span> + <span>'+dot('#6488dc')+pct(interval(t.taxable,BC).rate)+' B.C.</span>');
+  const progress=band.hi===Infinity?100:clamp(100*band.down/(band.hi-band.lo),0,100);
+  put('bandView','<div class="row"><span>Taxable income</span><b>'+short(t.taxable)+'</b></div><div class="track"><div class="fill" style="width:'+progress+'%"></div></div><div class="row ticks"><span>'+short(band.lo)+'</span><span>'+(band.hi===Infinity?'No upper limit':short(band.hi))+'</span></div>');
+  const dist=(up,title,help,amount)=>'<div class="dist"><span class="icbox '+(up?'rr':'')+'">'+icon(up?'up':'down')+'</span><div><strong>'+title+'</strong><small>'+help+'</small></div><b>'+amount+'</b></div>';
+  put('distances',dist(false,'To lower bracket',band.lo?'Extra deductions needed':'Already in first bracket',band.lo?moneyExact(band.down):'—')+dist(true,'To upper threshold',band.hi===Infinity?'Already in top bracket':band.up===0?'Next cent enters new bracket':'Additional taxable income',moneyExact(band.up)));
+  const metrics=[['Taxable income',base.taxable,t.taxable],['Federal tax',base.federal,t.federal],['B.C. tax',base.provincial,t.provincial],['Refundable credits',0,t.refunds],['Net income tax',base.tax,t.tax],['CPP & EI',base.pay,t.pay],['After-tax income',base.take,t.take],['Personal deposits',0,t.personal],['New donations',0,s.don],['Cash left',base.cash,t.cash]];
+  put('comparison',table(['Annual amount','Baseline','Your plan','Change'],metrics.map(([n,b,v])=>[n,dollars(b),dollars(v),change(v-b)]),4));
+  const details=[['Gross income',t.gross],['Enhanced CPP deduction',t.extra],['FHSA deduction',t.fh],['RRSP deduction',t.rr],['DCPP deduction',t.dc],['Other deductions',s.misc],['Taxable income',t.taxable],['Federal tax before credits',t.fGross],['B.C. tax before credits',t.bGross],['Federal basic personal amount',t.bpa],['Federal credits used, before gifts',t.fGross-t.zero.federal],['B.C. credits used, before gifts',t.bGross-t.zero.provincial],['Federal donation relief',t.fSaving],['B.C. donation relief',t.bSaving],['Refundable credits',t.refunds],['Base CPP',t.base],['Enhanced CPP / CPP2',t.extra],['Employment insurance',t.ei],['Savings from deductions',base.tax-deductions.tax],['Savings from extra credits',creditSaving],['Savings from all gift receipts',t.allGiftSaving],['Total tax savings',saved]];
+  if(s.withheld!==null)details.push(['Income tax withheld',s.withheld],[s.withheld>=t.tax?'Estimated refund':'Estimated balance owing',abs(s.withheld-t.tax)]);
+  put('math',table(['Calculation','Annual CAD'],details.map(([n,a])=>[n,dollars(a)]))+'<p class="note">The baseline has the same gross income and automatic deductions and credits. Savings are measured in order, first deductions, then additional credits and then donations. Employer deposits stay outside your cash flow.</p>');
+  if(s.withheld!==null)put('comparison','<div class="call">'+(s.withheld>=t.tax?'Estimated refund':'Estimated balance owing')+' <b>'+dollars(abs(s.withheld-t.tax))+'</b> based on '+dollars(s.withheld)+' withheld.</div>'+$('comparison').innerHTML);
+}
+function moneyExact(v){return (v===Infinity||Number.isInteger(v))?short(v):dollars(v)}
+function accountsPage({t}){
+  const r=RULES[year],accounts=[['fh',min(s.fhRoom??8000,16000),t.fh],['rr',s.rrRoom,t.rr],['tf',s.tfRoom,0],['dc',pos(t.dcMax-s.employer),t.dc]];
+  const rows=accounts.map(([k,room,claimed])=>{
+    const without=taxBase({...s,[k]:0,[k+'Prev']:0},year);
+    return [badge(k),moneyExact(s[k]),room===null?'Unverified':moneyExact(cents(room-s[k])),moneyExact(claimed),dollars(without.tax-t.tax)];
+  });
+  put('accountsTable',table(['Account','You deposit','Room left','Deducted','Tax saved'],rows)+'<p class="note">Savings show the effect of removing each account’s entire claim while holding the others fixed. They can overlap across brackets. DCPP room is an estimate after employer deposits. Negative room indicates an excess.</p>');
+  const step=min(1000,t.taxable),benefit=t.tax-taxBase({...s,misc:s.misc+step},year).tax;
+  put('nextSaving',step?'An extra <b>'+moneyExact(step)+'</b> of eligible deductions would reduce estimated tax by <b>'+dollars(benefit)+'</b>. A TFSA deposit has no upfront deduction.':'No taxable income remains to offset with an additional deduction.');
+  txt('rrInfo','The '+year+' annual dollar limit for new room is '+short(r.rr)+'. Unused room may increase your personal limit.');
+  txt('tfInfo','The '+year+' annual increase is '+short(r.tf)+' for eligible residents. Check unused room and previous withdrawals.');
+  put('pensionNote','Total deposited across all accounts, including your employer, is <b>'+dollars(t.personal+s.employer)+'</b>. Estimated new '+(year+1)+' RRSP room is <b>'+dollars(pos(min(r.next,s.salary*.18)-(s.pa??(s.dc+s.employer))))+'</b> before any carryforward.');
+}
+function bracketsPage({t,tiers,band}){
+  txt('tIncome',moneyExact(t.taxable)+' taxable');
+  put('targets',table(['Schedule','Rate','Deduct to move down','Room to upper edge'],[['Combined',tiers],['Federal',RULES[year].f],['B.C.',BC]].map(([name,tbl])=>{
+    const b=interval(t.taxable,tbl);
+    return [name,pct(b.rate),b.lo?'<button class="link" data-test="'+b.down+'">'+moneyExact(b.down)+' '+icon('down',14)+'</button>':'Lowest tier',b.hi===Infinity?'Top tier':moneyExact(b.up)];
+  }),0));
+  put('bonus',(band.lo?'Deduct <b>'+moneyExact(band.down)+'</b> to reach '+short(band.lo)+' and save approximately <b>'+dollars(t.tax-taxBase({...s,misc:s.misc+band.down},year).tax)+'</b> in tax. ':'You are in the lowest combined bracket. ')+(band.hi===Infinity?'No higher band applies.':'With other entries fixed, a gross pay increase of <b>'+dollars(bonusTo(s,year,band.hi))+'</b> would put you above '+short(band.hi)+' in taxable income.'));
+  const other=taxBase({...s,misc:s.misc+min(t.taxable,s.sim)},year);
+  put('trial',numRow([['New taxable income',moneyExact(other.taxable)],['New combined rate',pct(interval(other.taxable,tiers).rate)],['Additional tax saved',dollars(t.tax-other.tax)]]));
+  const scope=$('scope').value, tbl=scope==='both'?tiers:scope==='f'?RULES[year].f:BC;
+  put('tierTable',table(['Taxable income band','Rate','Income in band','Tax before credits','Test deduction'],tbl.map(([lo,rate],i)=>{
+    const hi=tbl[i+1]?.[0]??Infinity,amt=amountAt(t.taxable,tbl,i);
+    return [(lo?'> ':'')+short(lo)+(hi===Infinity?'':' – '+short(hi)),pct(rate),dollars(amt),dollars(amt*rate),hi<t.taxable?'<button class="link" data-test="'+cents(t.taxable-hi)+'">'+moneyExact(cents(t.taxable-hi))+' '+icon('up',14)+'</button>':'—'];
+  }),interval(t.taxable,tbl).i));
+}
+function creditsPage({t,deductions,creditSaving}){
+  txt('creditSum',dollars(creditSaving)+' saved');
+  put('creditStats',numRow([['Federal tax reduced',dollars(deductions.federal-t.zero.federal)],['B.C. tax reduced',dollars(deductions.provincial-t.zero.provincial)],['Refundable credits',dollars(t.refunds)]]));
+  txt('medInfo','This estimate subtracts the lesser of 3% of net income and '+short(RULES[year].med)+' federally'+(year===2027?' (projected)':'')+' or $2,748 in B.C.');
+  $('field_rentFloor').hidden=year===2026;
+  $('renterFields').hidden=!s.rent;
+  txt('rentResult',dollars(t.renter));
+  const floor=year===2026?66189:s.rentFloor;
+  put('rentHelp','The refundable credit starts at $400 and falls by 2% of adjusted family net income above '+moneyExact(floor)+'. '+(s.rent?'The income estimate for your household is <b>'+dollars(t.taxable+s.partner)+'</b>. ':'')+(year===2027?'The threshold initially uses the 2026 amount. Confirm the indexed 2027 amount before relying on it.':''));
+}
+function donationsPage({t}){
+  const cost=s.don-t.giftSaving, rec=budgetGift(t,s), applied=efficientReceipt(t,s.old+s.don);
+  txt('giftLabel',moneyExact(s.don)+' new gifts');
+  put('giftStats',numRow([['New gift',dollars(s.don)],['Tax saved on new gift',dollars(t.giftSaving)],['Your net cost',dollars(cost)]]));
+  const portion=s.don?clamp(t.giftSaving/s.don,0,1):0;
+  put('giftStrip',s.don?'<div class="track"><div style="background:#249d80;width:'+portion*100+'%"></div><div style="background:#efb45e;flex:1"></div></div><div class="row"><span>'+dot('#249d80')+pct(portion)+' recovered</span><span>'+dot('#efb45e')+pct(1-portion)+' paid by you</span></div>':'');
+  put('receiptNote','All receipts combined could save <b>'+dollars(t.fSaving)+'</b> federally and <b>'+dollars(t.bSaving)+'</b> in B.C. '+(s.old+s.don?'The smallest claim giving this result is <b>'+dollars(applied)+'</b>. '+(s.old+s.don-applied>.005?'Consider carrying forward <b>'+dollars(s.old+s.don-applied)+'</b> if still eligible. ':''):'')+'Your ordinary annual claim ceiling is '+dollars(t.cap)+'.');
+  put('suggestion','<div>Suggested annual gift<strong>'+dollars(rec.gift)+'</strong>Tax saved '+dollars(rec.saving)+' · Net cost '+dollars(rec.net)+'</div><button class="primary" data-gift="'+rec.gift+'" '+(s.don===rec.gift?'disabled>In your plan':' >Use this gift')+'</button>');
+  const gifts=[...new Set([0,200,500,1000,2000,s.don,rec.gift])].sort((a,b)=>a-b);
+  put('giftTable',table(['New gifts','Tax saved','Your cost','Cash left',''],gifts.map(g=>{
+    const taxSaved=t.past.tax-t.quote(s.old+g).tax;
+    return [dollars(g),dollars(taxSaved),dollars(g-taxSaved),dollars(t.gross-t.pay-t.personal-t.past.tax+taxSaved-g),s.don===g?'Current':'<button class="link" data-gift="'+g+'">Use '+icon('arrow',14)+'</button>'];
+  }),gifts.indexOf(s.don)));
+}
+
+
+function method(){
+ const cra='https://www.canada.ca/en/revenue-agency/services/',tax=cra+'tax/individuals/topics/',forms=cra+'forms-publications/',account=tax+'about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/';
+ const links=[
+ ['2026 income brackets',cra+'tax/individuals/tax-rates-brackets/current-year.html'],
+ ['2026 payroll amounts',forms+'payroll/t4032-payroll-deductions-tables-previous-years/t4032bc-july-2026/t4032bc-july-general-information.html'],
+ ['2027 payroll amounts',forms+'payroll/t4032-payroll-deductions-tables/t4032bc-jan/t4032bc-january-general-information.html'],
+ ['B.C. annual rates & reduction','https://www.bcbudget.gov.bc.ca/2026/pdf/2026_Budget_and_Fiscal_Plan.pdf#page=91'],
+ ['B.C. Income Tax Act, ss. 4.4–4.64','https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96215_00_multi'],
+ ['Registered plan limits',cra+'tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html'],
+ ['FHSA deposits',tax+'first-home-savings-account/contributing-your-fhsa.html'],
+ ['FHSA deductions',tax+'first-home-savings-account/tax-deductions-fhsa-contributions.html'],
+ ['RRSP limits',tax+'rrsps-related-plans/contributing-a-rrsp-prpp/contributions-affect-your-rrsp-prpp-deduction-limit.html'],
+ ['Pensions & adjustments',forms+'publications/t4040/rrsps-other-registered-plans-retirement.html'],
+ ['TFSA',tax+'tax-free-savings-account/what.html'],
+ ['B.C. renter’s credit','https://www2.gov.bc.ca/gov/content/taxes/income-taxes/personal/credits/renters-tax-credit'],
+ ['Home buyers’ amount',account+'line-31270-home-buyers-amount.html'],
+ ['Medical thresholds (EY, p. 2)','https://www.ey.com/content/dam/ey-unified-site/ey-com/en-ca/services/tax/tax-calculators/2026/ey-tax-rates-british-columbia-2026-06-15.pdf#page=2'],
+ ['Federal credit top-up','https://fin.canada.ca/drleg-apl/2025/nwmm-amvm-1-n-2-1125-eng.html'],
+ ['Donation claims',account+'line-34900-donations-gifts/how-much-claim.html'],
+ ['Federal donation rates','https://www.canada.ca/en/department-finance/services/publications/federal-tax-expenditures/2026/part-4.html']
+ ];
+ put('method','<h3>What this estimate covers</h3><p>One full-year Canadian resident living in B.C. on December 31, with a single job subject to CPP and EI throughout the year. Use gross employment income before pension and payroll deductions. Other income must be fully taxable, like savings interest. Leave out exempt amounts. This estimate assumes net income equals taxable income.</p>'+
+ '<h3>Reading your results</h3><p><b>After-tax income</b> is gross income less net federal and provincial tax, CPP and EI. Cash left also subtracts your deposits and new gifts. Income tax includes the refundable credits you entered. A negative value is a net credit. Personal deposits remain your assets. Tax on future withdrawals and investment returns is outside this estimate.</p>'+
+ '<p><b>Tax savings</b> compares your plan with the same gross income and only automatic payroll deductions and credits. It includes current tax deferral. A refund depends on what you already paid. Add tax withheld under Other income &amp; deductions for a balance estimate.</p>'+
+ '<h3>Calculation method</h3><p>Annual rates apply progressively. The federal basic personal amount phases down in the second-highest bracket. The B.C. basic amount is $13,216. The annual B.C. tax reduction starts at $690 and falls by 3.56% of net income above $25,570. Base CPP and EI earn credits. Enhanced CPP and CPP2 reduce income.</p>'+
+ '<p>Built-in eligible federal base amounts include an estimated 7.14% top-up on their 14% credit above the first band’s tax, including only the first $200 of donations. Custom credit dollars are taken as final. Gifts above $200 use 29% federal and 16.8% B.C., increasing to 33% and 20.5% respectively up to taxable income in the corresponding highest band. Non-refundable credits are capped separately. Carryforward suggestions consider this year’s tax only.</p>'+
+ '<p>2027 uses published payroll parameters. The federal medical cap is estimated at $2,965 using 2.6% indexing. The B.C. renter threshold is editable and initially uses 2026. Confirm updated rates and eligibility before filing.</p>'+
+ '<h3>Planning limits</h3><p>Excluded items include self-employment, dividends, capital gains, alternative minimum tax, foreign tax or reporting, benefit clawbacks, special filing situations and account penalties. Refundable benefits and credits outside the listed fields require manual entry. Results may differ from your return due to rounding or credit ordering. Verify eligibility, unused claims and contribution room with the CRA.</p>'+
+ '<h3>Saving and privacy</h3><p>Inputs are saved separately by year in this browser where supported. Moving the file or clearing browser data can break that link. Export a JSON backup under Plan options. Backups contain unencrypted amounts. The dashboard works offline and sends no plan data. Source links open external websites.</p>'+
+ '<h3>Reference links · reviewed December 2026</h3>'+links.map(([name,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+name+' ↗</a>').join(' '));
+}
+function confirmPlan(title,body,action,label){
+ txt('question',title);txt('consequence',body);txt('proceed',label);actionPending=action;$('confirm').showModal();
+}
+function commit(next,goHome=false){
+  s=next;fillInputs();persist();
+  if(goHome)navigate('overview',false);else render();
+}
+function exportPlan(){
+ const blob=new Blob([JSON.stringify({format:'bc-tax-planner/1',year,inputs:s},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Tax-plan-'+year+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+$('import').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ try{
+   if(file.size>64000)throw Error();
+   const data=JSON.parse(await file.text());
+   if(data.format!=='bc-tax-planner/1'||![2026,2027].includes(data.year))throw Error();
+   const inputs=sanitise(data.inputs);
+   confirmPlan('Import the '+data.year+' plan?','This replaces the inputs for '+data.year+' in this browser. Other years are unchanged.',()=>{year=data.year;commit(inputs,true);tell('Imported the '+year+' plan.')},'Import');
+ }catch{tell('Choose an unmodified JSON plan exported by this dashboard. Your inputs have not changed.')}
+});
+$('year').addEventListener('change',()=>{
+  year=Number($('year').value);
+  const known=!!plans[year];
+  const next=known?plans[year]:s.example?sample():{...empty(),salary:s.salary,other:s.other};
+  commit(next);tell(known?'Restored your '+year+' plan.':s.example?'Showing the example with '+year+' rules.':'Copied gross income only. Set your '+year+' contributions, limits and credits separately.');
+});
+$('rent').addEventListener('change',()=>{s.rent=$('rent').checked;if(s.example)tell('You are editing the example. Review the salary, deposits and gifts before using these results.');s.example=false;persist();render()});
+$('period').addEventListener('change',render);$('scope').addEventListener('change',render);
+for(const el of inputs){
+ const k=el.dataset.key;
+ el.addEventListener('focus',()=>{el.value=s[k]===null?'':String(s[k]);el.select()});
+ el.addEventListener('input',()=>{
+    const str=el.value.trim().replace(/[\s$,]/g,'');
+    if(!/^(?:\d{1,8}(?:\.\d{0,2})?|\.\d{0,2}|)$/.test(str)||Number(str)>LIMIT){
+      el.setCustomValidity('Enter a non-negative amount with up to two decimal places.');el.reportValidity();return;
+    }
+    el.setCustomValidity('');
+    const amt=str===''?(empty()[k]===null?null:k==='fhRoom'?8000:k==='rentFloor'?66189:0):str==='.'?0:cents(Number(str));
+    if(s.example&&k==='salary'){
+      s=empty();inputs.forEach(i=>{if(i!==el)i.value=s[i.dataset.key]===null?'':moneyFmt.format(s[i.dataset.key])});
+      tell('Example deposits and gifts cleared. Enter your own annual amounts.');
+    }
+    if(s.example&&k!=='salary'&&k!=='sim')tell('You are editing the example. Review the salary, deposits and gifts before using these results.'); s[k]=amt;
+    if(k!=='sim')s.example=false;
+    persist();render();
+ });
+ el.addEventListener('keydown',e=>{if(e.key==='Enter')el.blur()});
+ el.addEventListener('blur',()=>{
+   if(!el.validity.valid){el.setCustomValidity('');tell('That amount was invalid. The last valid value was kept.')}
+   el.value=s[k]===null?'':moneyFmt.format(s[k]);
+ });
+}
+function menu(on){$('menu').hidden=!on;$('file').setAttribute('aria-expanded',String(on))}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){menu(false);$('file').focus()}});
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button');if(btn===$('file')){menu($('menu').hidden);return}
+ menu(false);if(!btn)return;
+ const {act,go,gift,test}=btn.dataset;
+ if(go){navigate(go);return}
+ if(gift!==undefined){s.don=Number(gift);s.example=false;$('in_don').value=moneyFmt.format(s.don);persist();render();tell('Annual donations updated to '+dollars(s.don)+'.');return}
+ if(test!==undefined){s.sim=Number(test);$('in_sim').value=moneyFmt.format(s.sim);persist();render();$('simBox').scrollIntoView({block:'center'});return}
+ switch(act){
+   case 'clear':
+     if(s.example){commit(empty(),true);$('in_salary').focus();break}
+     confirmPlan('Clear '+year+' inputs?','This resets your current year. Your other year and any exported backups stay unchanged.',()=>{commit(empty(),true);$('in_salary').focus()},'Clear inputs');break;
+   case 'example':confirmPlan('Load the example?','This replaces your current '+year+' inputs with fictional amounts.',()=>commit(sample(),true),'Load example');break;
+   case 'save':exportPlan();break;
+   case 'load':$('import').click();break;
+   case 'help':method();$('help').showModal();break;
+   case 'close':$('help').close();break;
+   case 'cancel':$('confirm').close();actionPending=null;break;
+   case 'accept':$('confirm').close();if(actionPending)actionPending();actionPending=null;break;
+   case 'zeroSim':s.sim=0;$('in_sim').value='0';persist();render();break;
+   case 'print':window.print();break;
+ }
+});
+let earlierPeriod;
+window.addEventListener('beforeprint',()=>{earlierPeriod=$('period').value;$('period').value=1;overviewPage(current)});
+window.addEventListener('afterprint',()=>{$('period').value=earlierPeriod||'1';render()});
+fillInputs();persist();navigate('overview',false);
+</script></body></html>
