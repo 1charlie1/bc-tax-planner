@@ -215,11 +215,14 @@ th,td{font-size:12px;padding:10px 8px}h2{font-size:16px}.tag{font-size:11px}.led
 @page{margin:12mm}body{background:#fff;font-size:12px;print-color-adjust:exact}.wrap{width:100%}#status,nav,#sidebar,.dropdown,button,#feedback,.panel:not(#overview),.impact details,footer button{display:none!important}main{display:block;padding-top:12px}.bar{height:48px}#overview{display:grid!important}.duo{grid-template-columns:1fr 1fr}.allocation{display:flex!important}.hero{min-height:100px}.card{break-inside:avoid;padding:14px}.legend>div{font-size:12px}th,td{padding:6px;font-size:12px}.jumbo{font-size:30px}#bandView{margin-top:15px}.hero strong{font-size:26px}
 }
 
-</style></head><body>
+.toShared{display:inline-flex;align-items:center;font-size:13px;color:var(--teal);font-weight:650;text-decoration:none;white-space:nowrap}.toShared:hover{text-decoration:underline}
+@media(max-width:1020px){.toShared{font-size:12px}}
+@media(max-width:890px){.bar{flex-wrap:wrap;height:auto;min-height:62px;padding:10px 0;row-gap:7px}.toShared{order:5;flex-basis:100%;justify-content:flex-end}}
+@media print{.toShared{display:none}}</style></head><body>
 <header><div class="wrap bar">
   <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103f39"/><path d="M8 26V19L13 16V26Z" fill="#96dace"/><path d="M16 26V13L21 10V26Z" fill="#f5fef6"/><path d="M24 26V9L29 6V26Z" fill="#b9ef8b"/></svg>Tax planner</div>
   <div class="province"><i data-i="pin"></i>British Columbia</div>
-  <div class="spacer"></div><span id="status"></span>
+  <div class="spacer"></div><span id="status"></span><a class="toShared" href="./shared.html">Sign in to shared plan →</a>
   <label class="year"><i data-i="calendar"></i><select aria-label="Tax year" id="year"><option>2026</option><option>2027</option></select><i data-i="chev"></i></label>
   <div class="dropdown"><button class="outline" id="file" aria-haspopup="true" aria-expanded="false"><i data-i="folder"></i>Plan<span class="xwide"> options</span><i data-i="chev"></i></button>
     <div id="menu" hidden>
