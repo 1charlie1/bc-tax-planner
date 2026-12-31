@@ -2,8 +2,8 @@
 <html lang="en-CA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Tax planner · British Columbia</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9X04F5qYZDrQsm3SYPLRFgBvbFvW2if+L9jtpsXfP9U='; img-src data:; connect-src https://kgtpswhjsththlrtehgm.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>Shared tax planner · British Columbia</title>
 <style>
 
 :root{--ink:#172f30;--sub:#5e7072;--teal:#087664;--light:#eaf6f1;--line:#dfe7e4;--bg:#f4f7f5;--deep:#103f39;--blue:#597dd1;--sand:#e6b059;--jade:#43b593}
@@ -215,14 +215,57 @@ th,td{font-size:12px;padding:10px 8px}h2{font-size:16px}.tag{font-size:11px}.led
 @page{margin:12mm}body{background:#fff;font-size:12px;print-color-adjust:exact}.wrap{width:100%}#status,nav,#sidebar,.dropdown,button,#feedback,.panel:not(#overview),.impact details,footer button{display:none!important}main{display:block;padding-top:12px}.bar{height:48px}#overview{display:grid!important}.duo{grid-template-columns:1fr 1fr}.allocation{display:flex!important}.hero{min-height:100px}.card{break-inside:avoid;padding:14px}.legend>div{font-size:12px}th,td{padding:6px;font-size:12px}.jumbo{font-size:30px}#bandView{margin-top:15px}.hero strong{font-size:26px}
 }
 
-.toShared{display:inline-flex;align-items:center;font-size:13px;color:var(--teal);font-weight:650;text-decoration:none;white-space:nowrap}.toShared:hover{text-decoration:underline}
-@media(max-width:1020px){.toShared{font-size:12px}}
-@media(max-width:890px){.bar{flex-wrap:wrap;height:auto;min-height:62px;padding:10px 0;row-gap:7px}.toShared{order:5;flex-basis:100%;justify-content:flex-end}}
-@media print{.toShared{display:none}}</style></head><body>
+
+.signin{max-width:440px;margin:clamp(30px,10vh,100px) auto;padding:clamp(20px,5vw,34px)}
+.signin h1{font-size:1.8rem;letter-spacing:-.04em;margin:12px 0 8px;line-height:1.15}
+.signin .field,.signin button,.signin p{margin:15px 0;display:block;width:100%}
+.signin button{padding:12px}
+.signin input,#pwDialog input{display:block;width:100%;margin-top:6px;border:1px solid #c5d4cd;border-radius:9px;padding:11px;font-size:1rem;background:#fff;color:var(--ink)}
+.lockmark,.sharebar,.sharebar>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sharebar{justify-content:space-between;padding:12px 16px;background:#e4f1eb;border-radius:14px;margin-bottom:12px}
+.lockmark,.sharebar,#syncStatus{color:#0d6049;font-size:.92rem}
+#syncStatus[data-warn=true],#authNote[data-warn=true]{color:#973b1d;font-weight:600}
+#pwDialog{width:min(400px,92vw)}
+@media print{.sharebar{display:none!important}}
+
+.sharebar{margin:10px auto;gap:10px;padding:8px 16px}
+.sharebar button{font-size:13px;min-height:31px}
+.sharebar .tools{gap:18px}
+.signin p{font-size:14px;line-height:1.55}
+.signin .field{font-weight:600}
+.signin input{font-weight:400}
+.signin a{font-size:13px;font-weight:600}
+.signin #authNote{font-size:13px}
+#useLocal{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.sharebar .tools{justify-content:space-between;gap:10px}.sharebar>div{width:100%}.sharebar button{font-size:12px}.sharebar{padding:10px}}
+.personTabs{display:inline-flex;gap:4px;padding:4px;border:1px solid #c8e2d6;background:white;border-radius:11px}
+.personTabs button{padding:6px 17px;color:var(--sub);border-radius:8px}
+.personTabs button[aria-pressed=true]{background:var(--deep);color:white}
+#syncStatus{font-size:12.5px}
+#summaryName{font-weight:650;margin-left:10px;color:var(--deep);display:none}
+@media print{#summaryName{display:inline}}
+@media(max-width:540px){.sharebar>div:first-child{justify-content:space-between}.personTabs button{padding:5px 12px}#syncStatus{max-width:43%}}
+</style></head><body><div id="gate" class="wrap">
+ <section class="signin card">
+  <div class="lockmark"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103f39"/><path d="M8 26V19L13 16V26Z" fill="#96dace"/><path d="M16 26V13L21 10V26Z" fill="#f5fef6"/><path d="M24 26V9L29 6V26Z" fill="#b9ef8b"/></svg> British Columbia · Invite only</div>
+  <h1>Shared tax planner</h1>
+  <p class="note">Use your loft budget email and password. Everyone invited to that budget can view and edit the tax figures here.</p>
+  <form id="signForm">
+   <label class="field">Email<input id="loginEmail" type="email" required autocomplete="username" placeholder="name@example.com"></label>
+   <label class="field">Password<input id="loginPassword" type="password" required autocomplete="current-password"></label>
+   <button id="signButton" class="primary">Sign in</button>
+   <p id="authNote" role="status" class="note">Your sign-in lasts until you close or reload this page.</p>
+  </form>
+ </section>
+</div>
+<div id="liveMain" hidden>
+<div class="wrap sharebar"><div><div class="personTabs" role="group" aria-label="Saved tax presets"><button id="person1" aria-pressed="true"></button><button id="person2" aria-pressed="false"></button></div> <span role="status" id="syncStatus">Connecting…</span></div>
+<div class="tools"><button id="useLocal" hidden>Use browser plan</button><button class="plain" id="passwordChange">Change password</button><button class="outline" id="logout">Sign out</button></div></div>
+<dialog id="pwDialog"><form id="pwForm"><h2>Change password</h2><p class="note">This changes your password for the loft budget and tax planner.</p><label class="field mt">New password<input type="password" id="newPW" minlength="12" required autocomplete="new-password"></label><label class="field mt">Repeat password<input type="password" id="againPW" minlength="12" required autocomplete="new-password"></label><p class="note mt" id="pwNote" role="status">Use 12 characters or more.</p><div class="buttons"><button type="button" id="pwClose">Cancel</button><button class="primary" id="pwSave">Update password</button></div></form></dialog>
 <header><div class="wrap bar">
   <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103f39"/><path d="M8 26V19L13 16V26Z" fill="#96dace"/><path d="M16 26V13L21 10V26Z" fill="#f5fef6"/><path d="M24 26V9L29 6V26Z" fill="#b9ef8b"/></svg>Tax planner</div>
   <div class="province"><i data-i="pin"></i>British Columbia</div>
-  <div class="spacer"></div><span id="status"></span><a class="toShared" href="./shared.html">Sign in to shared plan →</a>
+  <span id="summaryName"></span><div class="spacer"></div>
   <label class="year"><i data-i="calendar"></i><select aria-label="Tax year" id="year"><option>2026</option><option>2027</option></select><i data-i="chev"></i></label>
   <div class="dropdown"><button class="outline" id="file" aria-haspopup="true" aria-expanded="false"><i data-i="folder"></i>Plan<span class="xwide"> options</span><i data-i="chev"></i></button>
     <div id="menu" hidden>
@@ -357,7 +400,7 @@ th,td{font-size:12px;padding:10px 8px}h2{font-size:16px}.tag{font-size:11px}.led
 <footer class="wrap"><span id="footerLabel"></span><button data-act="help" class="link"><i data-i="book"></i>Assumptions &amp; sources</button></footer>
 <dialog id="help"><div class="row"><h2>Assumptions &amp; sources</h2><button class="close" data-act="close" aria-label="Close">×</button></div><div id="method"></div></dialog>
 <dialog id="confirm"><h2 id="question"></h2><p id="consequence"></p><div class="buttons"><button class="outline" data-act="cancel">Cancel</button><button class="primary" data-act="accept" id="proceed">Continue</button></div></dialog>
-<script>
+</div><script>
 
 'use strict';
 // All calculations use annual CAD. Tax bands are lower bounds and decimal rates.
@@ -527,19 +570,235 @@ function sanitise(obj){
   }
   return s;
 }
-try{
-  const data=JSON.parse(localStorage.getItem(KEY));
-  if(data&&[2026,2027].includes(data.year)&&isObject(data.plans)){
-    year=data.year;
-    for(const y of [2026,2027])if(data.plans[y])plans[y]=sanitise(data.plans[y]);
-  }
-}catch{}
-let s=plans[year]??sample();
-function persist(){
-  plans[year]=s;
-  try{localStorage.setItem(KEY,JSON.stringify({year,plans}));put('status','<i>'+icon('check',16)+'</i>Saved in this browser')}
-  catch{txt('status','Session only · export to save')}
+const endpoint='https://kgtpswhjsththlrtehgm.supabase.co';
+const publishable='sb_publishable_ojvigsgHsL23TlaCINrt7A_vSesXhx8';
+
+let profile=1, profiles={}, switching=false;
+const personName=()=>profiles[profile]||'';
+const tableFor=n=>n===1?'tax_plan':'tax_plan_b';
+function updateTabs(){
+ for(const i of [1,2]){
+  txt('person'+i,profiles[i]||'');
+  $('person'+i).setAttribute('aria-pressed',String(profile===i))
+ }
+ txt('summaryName',personName())
 }
+async function changePerson(next){
+ if(!ready||switching||next===profile)return;
+ switching=true;
+ $('liveMain').inert=true;
+ try{
+  const g=generation;
+  while(busy)await new Promise(resolve=>setTimeout(resolve,75));
+  if(!ready||generation!==g)return;
+  if(changed()){
+   latestChange=0;
+   await pump(true);
+   if(changed()||!ready||generation!==g){if(ready)statusLive('Wait for your changes to save before switching.',true);return}
+  }
+  statusLive('Opening '+profiles[next]+'…');
+  const records=await readTax(true,next);
+  assertAccess(records);
+  for(const r of records)if(r.revision)sanitise(r.plan);
+  const activeYear=year,activePage=page;
+  profile=next;updateTabs();
+  $('feedback').hidden=true;menu(false);
+  acceptTax(records,true,activeYear,activePage);
+  statusReady();
+ }catch(e){
+  if([401,403].includes(e.status))lock('Please sign in again.');
+  else{tell('Unable to switch. The previous preset is still open.');statusReady()}
+ }finally{switching=false;$('liveMain').inert=false}
+}
+const taxYears=[2026,2027];
+let s=sample(), auth=null, refreshing=null, ready=false, busy=false, retryAt=0, latestChange=0, saveTimer;
+let rev={},baseline={},generation=0;
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const dirty=y=>Boolean(plans[y])&&!same(plans[y],baseline[y]);
+const changed=()=>ready&&taxYears.some(dirty);
+function statusText(id,text,warn=false){txt(id,text);$(id).dataset.warn=String(warn)}
+function statusLive(text,warn=false){statusText('syncStatus',text,warn)}
+function statusReady(){
+ statusLive(changed()?'Saving…':rev[year]?'✓ Saved · live':'Live · no saved figures for '+year);
+}
+function persist(){
+ if(!ready)return;
+ plans[year]=s;
+ latestChange=Date.now();
+ statusReady();
+ clearTimeout(saveTimer);saveTimer=setTimeout(pump,400)
+}
+async function call(path,method='GET',data,token){
+ const headers={apikey:publishable,'Content-Type':'application/json'};
+ if(token)headers.Authorization='Bearer '+token;
+ if(method==='PATCH')headers.Prefer='return=representation';
+ const req=await fetch(endpoint+path,{method,headers,body:data?JSON.stringify(data):undefined,cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(14000),keepalive:method==='PATCH'&&JSON.stringify(data).length<30000});
+ if(!req.ok)throw Object.assign(Error('Request failed'),{status:req.status});
+ return req.status===204?null:req.json()
+}
+async function token(){
+ if(!auth)throw Object.assign(Error(),{status:401});
+ if(auth.expires_at*1000>Date.now()+90000)return auth.access_token;
+ if(!refreshing)refreshing=call('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:auth.refresh_token}).then(x=>{
+  if(auth)auth=x;
+  return x.access_token
+ }).catch(e=>{if(e.status===400)e.status=401;throw e}).finally(()=>refreshing=null);
+ return refreshing
+}
+
+const readTax=async(full=false,n=profile)=>call('/rest/v1/'+tableFor(n)+'?select=tax_year,revision'+(full?',plan':''),'GET',undefined,await token());
+const writeTax=async(y,n,value)=>call('/rest/v1/'+tableFor(profile)+'?tax_year=eq.'+y+'&revision=eq.'+n+'&select=revision','PATCH',{revision:n+1,plan:value},await token());
+function assertAccess(rows){
+ if(!Array.isArray(rows)||!taxYears.every(y=>rows.some(r=>r.tax_year===y&&Number.isInteger(r.revision))))throw Object.assign(Error(),{status:403})
+}
+function reconcile(y,remote){
+ const local=plans[y],old=baseline[y];
+ if(!dirty(y)||same(local,remote))return remote;
+ const out={...remote}, conflicts=[];
+ for(const key of Object.keys(out)){
+  if(local[key]===old[key])continue;
+  if(remote[key]!==old[key]&&local[key]!==remote[key])conflicts.push(key);
+  else out[key]=local[key]
+ }
+ if(conflicts.length){
+  const desc=conflicts.slice(0,5).map(k=>($('in_'+k)?.getAttribute('aria-label')||k)+' · mine '+(local[k]??'blank')+' / shared '+(remote[k]??'blank')).join('\n');
+  if(confirm('Another editor changed the same '+y+' inputs. Keep your values for those inputs? Cancel keeps the shared values.\n\n'+desc))for(const k of conflicts)out[k]=local[k]
+ }
+ return sanitise(out)
+}
+function showYear(y){
+ year=y;
+ if(!plans[y]){
+  plans[y]=s.example?sample():{...empty(),salary:s.salary,other:s.other};
+  baseline[y]={...plans[y]}
+ }
+ s=plans[y];fillInputs();render();statusReady()
+}
+function acceptTax(rows,initial=false,selectedYear=null,selectedPage='overview'){
+ assertAccess(rows);
+ let redraw=false;
+ if(initial){
+  plans={};baseline={};rev={};s=sample();
+  year=selectedYear||rows.find(r=>r.tax_year===2026&&r.revision)?.tax_year||rows.find(r=>r.revision)?.tax_year||2026
+ }
+ for(const row of rows){
+  const y=row.tax_year;
+  if(rev[y]===row.revision)continue;
+  if(row.revision>0){
+   const remote=sanitise(row.plan);
+   plans[y]=reconcile(y,remote);baseline[y]={...remote};
+   if(y===year)redraw=true
+  }
+  rev[y]=row.revision
+ }
+ if(initial){
+  $('gate').hidden=true;$('liveMain').hidden=false;ready=true;
+  $('useLocal').hidden=true;
+  try{if(localStorage.getItem(KEY))$('useLocal').hidden=false}catch{}
+  showYear(year);navigate(selectedPage,false)
+ }else if(redraw){
+  if($('confirm').open){$('confirm').close();actionPending=null;tell('The plan changed. Review the latest figures before replacing them.')}
+  const focused=document.activeElement,k=focused?.dataset?.key;
+  const preserve=k&&s[k]===plans[year][k],text=focused?.value;
+  const left=preserve?focused.selectionStart:null,right=preserve?focused.selectionEnd:null;
+  const open=$('incomeDetails').open;
+  if(k&&!preserve)focused.blur();
+  showYear(year);
+  if(open)$('incomeDetails').open=true;
+  if(preserve){focused.value=text;focused.setSelectionRange(left,right)}
+ }
+}
+function lock(message){
+ generation++;ready=false;profiles={};profile=1;updateTabs();auth=null;clearTimeout(saveTimer);
+ $('liveMain').hidden=true;$('gate').hidden=false;
+ for(const d of document.querySelectorAll('dialog[open]'))d.close();
+ $('loginPassword').value='';$('signButton').disabled=false;
+ $('feedback').hidden=true;txt('feedback','');actionPending=null;menu(false);
+ plans={};baseline={};rev={};year=2026;s=sample();fillInputs();navigate('overview',false);
+ statusText('authNote',message,Boolean(message))
+}
+async function refreshTax(g){
+ const rows=await readTax(true);
+ if(ready&&g===generation)acceptTax(rows)
+}
+async function pump(flush=false){
+ if(switching&&flush!==true)return;
+ if(!ready||busy||Date.now()<retryAt&&flush!==true)return;
+ if(!document.hidden&&Date.now()-latestChange<375&&changed())return;
+ const g=generation;busy=true;
+ try{
+  if(changed()){
+   for(const y of taxYears){
+    if(!dirty(y))continue;
+    const sent=sanitise(plans[y]),next=rev[y]+1;
+    const rows=await writeTax(y,rev[y],sent);
+    if(!ready||generation!==g)return;
+    if(rows.length===1&&rows[0].revision===next){rev[y]=next;baseline[y]=sent}
+    else{await refreshTax(g);break}
+   }
+  }else{
+   const info=await readTax();
+   if(!ready||g!==generation)return;
+   assertAccess(info);
+   if(info.some(r=>rev[r.tax_year]!==r.revision))await refreshTax(g)
+  }
+  if(!ready||g!==generation)return;
+  statusReady();
+  if(changed()){clearTimeout(saveTimer);saveTimer=setTimeout(pump,400)}
+ }catch(e){
+  if(g!==generation)return;
+  if(e.status===401||e.status===403){lock('Session ended or access removed. Sign in again.');return}
+  retryAt=Date.now()+3500;
+  statusLive(changed()?'Not saved · retrying. Keep this tab open.':'Connection interrupted · retrying',true)
+ }finally{busy=false}
+}
+function startLive(){
+ for(const i of [1,2])$('person'+i).onclick=()=>changePerson(i);
+ $('signForm').onsubmit=async e=>{
+  e.preventDefault();if($('signButton').disabled)return;
+  $('signButton').disabled=true;statusText('authNote','Opening the shared plan…');
+  try{
+   auth=await call('/auth/v1/token?grant_type=password','POST',{email:$('loginEmail').value.trim(),password:$('loginPassword').value});
+   $('loginPassword').value='';
+   const [rows,labels]=await Promise.all([readTax(true,1),call('/rest/v1/tax_profiles?select=slot,display_name','GET',undefined,await token())]);
+   profiles=Object.fromEntries(labels.map(r=>[r.slot,r.display_name]));
+   if(!profiles[1]||!profiles[2])throw Object.assign(Error(),{status:403});
+   profile=1;updateTabs();
+   retryAt=0;acceptTax(rows,true);statusReady();statusText('authNote','')
+  }catch(e){lock([400,401,403].includes(e.status)?'Check the email and password for your invited account.':e.status===429?'Too many attempts. Try again later.':'Could not open the tax plan. Check the connection and try again.')}
+  finally{$('signButton').disabled=false}
+ };
+ $('useLocal').onclick=()=>{
+  try{
+   const data=JSON.parse(localStorage.getItem(KEY));
+   if(!data?.plans?.[year])return tell('No browser plan for '+year+'. Choose another year or import a file.');
+   const local=sanitise(data.plans[year]);
+   confirmPlan('Share the '+year+' browser plan?','This replaces the shared '+year+' figures with the income, credits, contributions and gifts saved on this device. Everyone invited to the loft budget can see and edit them. The other year stays unchanged.',()=>{commit(local,true);tell('Browser plan loaded. Check the save indicator before closing.')},'Share '+year)
+  }catch{tell('Could not read this browser’s plan. Use Plan options to import a backup.')}
+ };
+ $('logout').onclick=async()=>{
+  if(changed()){latestChange=0;await pump();if(changed()){statusLive('Save pending · wait before signing out.',true);return}}
+  const t=auth?.access_token;lock('');$('loginEmail').value='';
+  try{if(t)await call('/auth/v1/logout?scope=local','POST',undefined,t)}catch{}
+  location.reload()
+ };
+ $('passwordChange').onclick=()=>{$('pwForm').reset();set('pwNote','Use 12 characters or more.');$('pwDialog').showModal()};
+ $('pwClose').onclick=()=>$('pwDialog').close();
+ $('pwDialog').onclose=()=>$('pwForm').reset();
+ $('pwForm').onsubmit=async e=>{
+  e.preventDefault();if($('newPW').value!==$('againPW').value){set('pwNote','Passwords do not match.');return}
+  $('pwSave').disabled=true;
+  try{await call('/auth/v1/user','PUT',{password:$('newPW').value},await token());$('pwDialog').close();alert('Password changed.')}
+  catch{set('pwNote','Unable to update. Sign in again and use a different password.')}
+  finally{$('pwSave').disabled=false}
+ };
+ setInterval(()=>{if(!document.hidden&&ready)pump()},1800);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden||changed())pump()});
+ window.addEventListener('online',()=>{retryAt=0;pump()});
+ window.addEventListener('beforeunload',e=>{if(changed()){e.preventDefault();e.returnValue=''}});
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+}
+
 function tell(msg){
   clearTimeout(messageTimer);txt('feedback',msg);$('feedback').hidden=false;
   messageTimer=setTimeout(()=>$('feedback').hidden=true,6500);
@@ -591,7 +850,7 @@ function render(){
   txt('tax',short(t.tax));txt('effective',t.gross?(t.tax/t.gross*100).toFixed(1)+'% effective rate':'No gross income');
   txt('saved',short(saved));
   ['take','tax','saved'].forEach((id,i)=>{$(id).title=dollars([t.take,t.tax,saved][i]);$(id).style.fontSize=$(id).textContent.length>10?'clamp(16px,1.7vw,24px)':''});
-  txt('footerLabel','B.C. · '+year+' annual estimate in CAD'+(s.example?' · Example amounts':'')+' · For planning only');
+  txt('footerLabel',personName()+' · B.C. · '+year+' annual estimate in CAD'+(s.example?' · Example amounts':'')+' · For planning only');
   checkPlan(t);
   ({overview:overviewPage,accounts:accountsPage,brackets:bracketsPage,credits:creditsPage,donations:donationsPage})[page](current);
 }
@@ -705,11 +964,11 @@ function method(){
  '<p>Built-in eligible federal base amounts include an estimated 7.14% top-up on their 14% credit above the first band’s tax, including only the first $200 of donations. Custom credit dollars are taken as final. Gifts above $200 use 29% federal and 16.8% B.C., increasing to 33% and 20.5% respectively up to taxable income in the corresponding highest band. Non-refundable credits are capped separately. Carryforward suggestions consider this year’s tax only.</p>'+
  '<p>2027 uses published payroll parameters. The federal medical cap is estimated at $2,965 using 2.6% indexing. The B.C. renter threshold is editable and initially uses 2026. Confirm updated rates and eligibility before filing.</p>'+
  '<h3>Planning limits</h3><p>Excluded items include self-employment, dividends, capital gains, alternative minimum tax, foreign tax or reporting, benefit clawbacks, special filing situations and account penalties. Refundable benefits and credits outside the listed fields require manual entry. Results may differ from your return due to rounding or credit ordering. Verify eligibility, unused claims and contribution room with the CRA.</p>'+
- '<h3>Saving and privacy</h3><p>Inputs are saved separately by year in this browser where supported. Moving the file or clearing browser data can break that link. Export a JSON backup under Plan options. Backups contain unencrypted amounts. The dashboard works offline and sends no plan data. Source links open external websites.</p>'+
+ '<h3>Saving and privacy</h3><p>Each person and tax year saves separately to the shared database. All loft budget members can edit the tax figures. Calculations run in this browser. Use Plan options to export a backup. Backups contain unencrypted amounts.</p>'+
  '<h3>Reference links · reviewed December 2026</h3>'+links.map(([name,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+name+' ↗</a>').join(' '));
 }
 function confirmPlan(title,body,action,label){
- txt('question',title);txt('consequence',body);txt('proceed',label);actionPending=action;$('confirm').showModal();
+ txt('question',personName()+' · '+title);txt('consequence',body);txt('proceed',label);actionPending=action;$('confirm').showModal();
 }
 function commit(next,goHome=false){
   s=next;fillInputs();persist();
@@ -717,23 +976,21 @@ function commit(next,goHome=false){
 }
 function exportPlan(){
  const blob=new Blob([JSON.stringify({format:'bc-tax-planner/1',year,inputs:s},null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Tax-plan-'+year+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Tax-plan-'+personName().replace(/[^a-zA-Z0-9-]/g,'_')+'-'+year+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
 $('import').addEventListener('change',async e=>{
- const file=e.target.files[0];if(!file)return;e.target.value='';
+ const targetProfile=profile,targetSession=generation;const file=e.target.files[0];if(!file)return;e.target.value='';
  try{
    if(file.size>64000)throw Error();
    const data=JSON.parse(await file.text());
    if(data.format!=='bc-tax-planner/1'||![2026,2027].includes(data.year))throw Error();
-   const inputs=sanitise(data.inputs);
-   confirmPlan('Import the '+data.year+' plan?','This replaces the inputs for '+data.year+' in this browser. Other years are unchanged.',()=>{year=data.year;commit(inputs,true);tell('Imported the '+year+' plan.')},'Import');
+   if(!ready||targetProfile!==profile||targetSession!==generation||switching)return;const inputs=sanitise(data.inputs);
+   confirmPlan('Import the '+data.year+' plan?','This replaces the inputs for '+data.year+' for everyone with access. Other years are unchanged.',()=>{year=data.year;commit(inputs,true);tell('Imported the '+year+' plan.')},'Import');
  }catch{tell('Choose an unmodified JSON plan exported by this dashboard. Your inputs have not changed.')}
 });
 $('year').addEventListener('change',()=>{
-  year=Number($('year').value);
-  const known=!!plans[year];
-  const next=known?plans[year]:s.example?sample():{...empty(),salary:s.salary,other:s.other};
-  commit(next);tell(known?'Restored your '+year+' plan.':s.example?'Showing the example with '+year+' rules.':'Copied gross income only. Set your '+year+' contributions, limits and credits separately.');
+ const y=Number($('year').value);showYear(y);
+ tell(rev[y]?'Opened the shared '+y+' plan.':s.example?'Showing the example with '+y+' rules.':'No saved plan yet. Gross income is carried over until you edit this year.')
 });
 $('rent').addEventListener('change',()=>{s.rent=$('rent').checked;if(s.example)tell('You are editing the example. Review the salary, deposits and gifts before using these results.');s.example=false;persist();render()});
 $('period').addEventListener('change',render);$('scope').addEventListener('change',render);
@@ -772,9 +1029,9 @@ document.addEventListener('click',e=>{
  if(test!==undefined){s.sim=Number(test);$('in_sim').value=moneyFmt.format(s.sim);persist();render();$('simBox').scrollIntoView({block:'center'});return}
  switch(act){
    case 'clear':
-     if(s.example){commit(empty(),true);$('in_salary').focus();break}
-     confirmPlan('Clear '+year+' inputs?','This resets your current year. Your other year and any exported backups stay unchanged.',()=>{commit(empty(),true);$('in_salary').focus()},'Clear inputs');break;
-   case 'example':confirmPlan('Load the example?','This replaces your current '+year+' inputs with fictional amounts.',()=>commit(sample(),true),'Load example');break;
+     if(s.example&&!rev[year]){commit(empty(),true);$('in_salary').focus();break}
+     confirmPlan('Clear '+year+' inputs?','This resets this year for everyone with access. Your other year and any exported backups stay unchanged.',()=>{commit(empty(),true);$('in_salary').focus()},'Clear inputs');break;
+   case 'example':confirmPlan('Load the example?','This replaces the shared '+year+' inputs with fictional amounts.',()=>commit(sample(),true),'Load example');break;
    case 'save':exportPlan();break;
    case 'load':$('import').click();break;
    case 'help':method();$('help').showModal();break;
@@ -786,7 +1043,7 @@ document.addEventListener('click',e=>{
  }
 });
 let earlierPeriod;
-window.addEventListener('beforeprint',()=>{earlierPeriod=$('period').value;$('period').value=1;overviewPage(current)});
-window.addEventListener('afterprint',()=>{$('period').value=earlierPeriod||'1';render()});
-fillInputs();persist();navigate('overview',false);
+window.addEventListener('beforeprint',()=>{if(!ready)return;earlierPeriod=$('period').value;$('period').value=1;overviewPage(current)});
+window.addEventListener('afterprint',()=>{if(!ready)return;$('period').value=earlierPeriod||'1';render()});
+startLive();
 </script></body></html>
