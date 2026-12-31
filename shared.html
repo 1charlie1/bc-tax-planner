@@ -2,7 +2,7 @@
 <html lang="en-CA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-TYnMG4UculS67aXbyYq7xXeAftSkmVsSZbsfO6N9m/8='; img-src data:; connect-src https://kgtpswhjsththlrtehgm.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-9X04F5qYZDrQsm3SYPLRFgBvbFvW2if+L9jtpsXfP9U='; img-src data:; connect-src https://kgtpswhjsththlrtehgm.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><title>Shared tax planner · British Columbia</title>
 <style>
 
@@ -238,6 +238,13 @@ th,td{font-size:12px;padding:10px 8px}h2{font-size:16px}.tag{font-size:11px}.led
 .signin #authNote{font-size:13px}
 #useLocal{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.sharebar .tools{justify-content:space-between;gap:10px}.sharebar>div{width:100%}.sharebar button{font-size:12px}.sharebar{padding:10px}}
+.personTabs{display:inline-flex;gap:4px;padding:4px;border:1px solid #c8e2d6;background:white;border-radius:11px}
+.personTabs button{padding:6px 17px;color:var(--sub);border-radius:8px}
+.personTabs button[aria-pressed=true]{background:var(--deep);color:white}
+#syncStatus{font-size:12.5px}
+#summaryName{font-weight:650;margin-left:10px;color:var(--deep);display:none}
+@media print{#summaryName{display:inline}}
+@media(max-width:540px){.sharebar>div:first-child{justify-content:space-between}.personTabs button{padding:5px 12px}#syncStatus{max-width:43%}}
 </style></head><body><div id="gate" class="wrap">
  <section class="signin card">
   <div class="lockmark"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103f39"/><path d="M8 26V19L13 16V26Z" fill="#96dace"/><path d="M16 26V13L21 10V26Z" fill="#f5fef6"/><path d="M24 26V9L29 6V26Z" fill="#b9ef8b"/></svg> British Columbia · Invite only</div>
@@ -253,13 +260,13 @@ th,td{font-size:12px;padding:10px 8px}h2{font-size:16px}.tag{font-size:11px}.led
  </section>
 </div>
 <div id="liveMain" hidden>
-<div class="wrap sharebar"><div><b>Shared tax plan</b> <span role="status" id="syncStatus">Connecting…</span></div>
+<div class="wrap sharebar"><div><div class="personTabs" role="group" aria-label="Saved tax presets"><button id="person1" aria-pressed="true"></button><button id="person2" aria-pressed="false"></button></div> <span role="status" id="syncStatus">Connecting…</span></div>
 <div class="tools"><button id="useLocal" hidden>Use browser plan</button><button class="plain" id="passwordChange">Change password</button><button class="outline" id="logout">Sign out</button></div></div>
 <dialog id="pwDialog"><form id="pwForm"><h2>Change password</h2><p class="note">This changes your password for the loft budget and tax planner.</p><label class="field mt">New password<input type="password" id="newPW" minlength="12" required autocomplete="new-password"></label><label class="field mt">Repeat password<input type="password" id="againPW" minlength="12" required autocomplete="new-password"></label><p class="note mt" id="pwNote" role="status">Use 12 characters or more.</p><div class="buttons"><button type="button" id="pwClose">Cancel</button><button class="primary" id="pwSave">Update password</button></div></form></dialog>
 <header><div class="wrap bar">
   <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103f39"/><path d="M8 26V19L13 16V26Z" fill="#96dace"/><path d="M16 26V13L21 10V26Z" fill="#f5fef6"/><path d="M24 26V9L29 6V26Z" fill="#b9ef8b"/></svg>Tax planner</div>
   <div class="province"><i data-i="pin"></i>British Columbia</div>
-  <div class="spacer"></div>
+  <span id="summaryName"></span><div class="spacer"></div>
   <label class="year"><i data-i="calendar"></i><select aria-label="Tax year" id="year"><option>2026</option><option>2027</option></select><i data-i="chev"></i></label>
   <div class="dropdown"><button class="outline" id="file" aria-haspopup="true" aria-expanded="false"><i data-i="folder"></i>Plan<span class="xwide"> options</span><i data-i="chev"></i></button>
     <div id="menu" hidden>
@@ -567,6 +574,43 @@ function sanitise(obj){
 const endpoint='https://kgtpswhjsththlrtehgm.supabase.co';
 const publishable='sb_publishable_ojvigsgHsL23TlaCINrt7A_vSesXhx8';
 
+let profile=1, profiles={}, switching=false;
+const personName=()=>profiles[profile]||'';
+const tableFor=n=>n===1?'tax_plan':'tax_plan_b';
+function updateTabs(){
+ for(const i of [1,2]){
+  txt('person'+i,profiles[i]||'');
+  $('person'+i).setAttribute('aria-pressed',String(profile===i))
+ }
+ txt('summaryName',personName())
+}
+async function changePerson(next){
+ if(!ready||switching||next===profile)return;
+ switching=true;
+ $('liveMain').inert=true;
+ try{
+  const g=generation;
+  while(busy)await new Promise(resolve=>setTimeout(resolve,75));
+  if(!ready||generation!==g)return;
+  if(changed()){
+   latestChange=0;
+   await pump(true);
+   if(changed()||!ready||generation!==g){if(ready)statusLive('Wait for your changes to save before switching.',true);return}
+  }
+  statusLive('Opening '+profiles[next]+'…');
+  const records=await readTax(true,next);
+  assertAccess(records);
+  for(const r of records)if(r.revision)sanitise(r.plan);
+  const activeYear=year,activePage=page;
+  profile=next;updateTabs();
+  $('feedback').hidden=true;menu(false);
+  acceptTax(records,true,activeYear,activePage);
+  statusReady();
+ }catch(e){
+  if([401,403].includes(e.status))lock('Please sign in again.');
+  else{tell('Unable to switch. The previous preset is still open.');statusReady()}
+ }finally{switching=false;$('liveMain').inert=false}
+}
 const taxYears=[2026,2027];
 let s=sample(), auth=null, refreshing=null, ready=false, busy=false, retryAt=0, latestChange=0, saveTimer;
 let rev={},baseline={},generation=0;
@@ -603,8 +647,8 @@ async function token(){
  return refreshing
 }
 
-const readTax=async(full=false)=>call('/rest/v1/tax_plan?select=tax_year,revision'+(full?',plan':''),'GET',undefined,await token());
-const writeTax=async(y,n,value)=>call('/rest/v1/tax_plan?tax_year=eq.'+y+'&revision=eq.'+n+'&select=revision','PATCH',{revision:n+1,plan:value},await token());
+const readTax=async(full=false,n=profile)=>call('/rest/v1/'+tableFor(n)+'?select=tax_year,revision'+(full?',plan':''),'GET',undefined,await token());
+const writeTax=async(y,n,value)=>call('/rest/v1/'+tableFor(profile)+'?tax_year=eq.'+y+'&revision=eq.'+n+'&select=revision','PATCH',{revision:n+1,plan:value},await token());
 function assertAccess(rows){
  if(!Array.isArray(rows)||!taxYears.every(y=>rows.some(r=>r.tax_year===y&&Number.isInteger(r.revision))))throw Object.assign(Error(),{status:403})
 }
@@ -631,12 +675,12 @@ function showYear(y){
  }
  s=plans[y];fillInputs();render();statusReady()
 }
-function acceptTax(rows,initial=false){
+function acceptTax(rows,initial=false,selectedYear=null,selectedPage='overview'){
  assertAccess(rows);
  let redraw=false;
  if(initial){
   plans={};baseline={};rev={};s=sample();
-  year=rows.find(r=>r.tax_year===2026&&r.revision)?.tax_year||rows.find(r=>r.revision)?.tax_year||2026
+  year=selectedYear||rows.find(r=>r.tax_year===2026&&r.revision)?.tax_year||rows.find(r=>r.revision)?.tax_year||2026
  }
  for(const row of rows){
   const y=row.tax_year;
@@ -652,7 +696,7 @@ function acceptTax(rows,initial=false){
   $('gate').hidden=true;$('liveMain').hidden=false;ready=true;
   $('useLocal').hidden=true;
   try{if(localStorage.getItem(KEY))$('useLocal').hidden=false}catch{}
-  showYear(year);navigate('overview',false)
+  showYear(year);navigate(selectedPage,false)
  }else if(redraw){
   if($('confirm').open){$('confirm').close();actionPending=null;tell('The plan changed. Review the latest figures before replacing them.')}
   const focused=document.activeElement,k=focused?.dataset?.key;
@@ -666,7 +710,7 @@ function acceptTax(rows,initial=false){
  }
 }
 function lock(message){
- generation++;ready=false;auth=null;clearTimeout(saveTimer);
+ generation++;ready=false;profiles={};profile=1;updateTabs();auth=null;clearTimeout(saveTimer);
  $('liveMain').hidden=true;$('gate').hidden=false;
  for(const d of document.querySelectorAll('dialog[open]'))d.close();
  $('loginPassword').value='';$('signButton').disabled=false;
@@ -678,8 +722,9 @@ async function refreshTax(g){
  const rows=await readTax(true);
  if(ready&&g===generation)acceptTax(rows)
 }
-async function pump(){
- if(!ready||busy||Date.now()<retryAt)return;
+async function pump(flush=false){
+ if(switching&&flush!==true)return;
+ if(!ready||busy||Date.now()<retryAt&&flush!==true)return;
  if(!document.hidden&&Date.now()-latestChange<375&&changed())return;
  const g=generation;busy=true;
  try{
@@ -709,13 +754,17 @@ async function pump(){
  }finally{busy=false}
 }
 function startLive(){
+ for(const i of [1,2])$('person'+i).onclick=()=>changePerson(i);
  $('signForm').onsubmit=async e=>{
   e.preventDefault();if($('signButton').disabled)return;
   $('signButton').disabled=true;statusText('authNote','Opening the shared plan…');
   try{
    auth=await call('/auth/v1/token?grant_type=password','POST',{email:$('loginEmail').value.trim(),password:$('loginPassword').value});
    $('loginPassword').value='';
-   const rows=await readTax(true);
+   const [rows,labels]=await Promise.all([readTax(true,1),call('/rest/v1/tax_profiles?select=slot,display_name','GET',undefined,await token())]);
+   profiles=Object.fromEntries(labels.map(r=>[r.slot,r.display_name]));
+   if(!profiles[1]||!profiles[2])throw Object.assign(Error(),{status:403});
+   profile=1;updateTabs();
    retryAt=0;acceptTax(rows,true);statusReady();statusText('authNote','')
   }catch(e){lock([400,401,403].includes(e.status)?'Check the email and password for your invited account.':e.status===429?'Too many attempts. Try again later.':'Could not open the tax plan. Check the connection and try again.')}
   finally{$('signButton').disabled=false}
@@ -802,7 +851,7 @@ function render(){
   txt('tax',short(t.tax));txt('effective',t.gross?(t.tax/t.gross*100).toFixed(1)+'% effective rate':'No gross income');
   txt('saved',short(saved));
   ['take','tax','saved'].forEach((id,i)=>{$(id).title=dollars([t.take,t.tax,saved][i]);$(id).style.fontSize=$(id).textContent.length>10?'clamp(16px,1.7vw,24px)':''});
-  txt('footerLabel','B.C. · '+year+' annual estimate in CAD'+(s.example?' · Example amounts':'')+' · For planning only');
+  txt('footerLabel',personName()+' · B.C. · '+year+' annual estimate in CAD'+(s.example?' · Example amounts':'')+' · For planning only');
   checkPlan(t);
   ({overview:overviewPage,accounts:accountsPage,brackets:bracketsPage,credits:creditsPage,donations:donationsPage})[page](current);
 }
@@ -916,11 +965,11 @@ function method(){
  '<p>Built-in eligible federal base amounts include an estimated 7.14% top-up on their 14% credit above the first band’s tax, including only the first $200 of donations. Custom credit dollars are taken as final. Gifts above $200 use 29% federal and 16.8% B.C., increasing to 33% and 20.5% respectively up to taxable income in the corresponding highest band. Non-refundable credits are capped separately. Carryforward suggestions consider this year’s tax only.</p>'+
  '<p>2027 uses published payroll parameters. The federal medical cap is estimated at $2,965 using 2.6% indexing. The B.C. renter threshold is editable and initially uses 2026. Confirm updated rates and eligibility before filing.</p>'+
  '<h3>Planning limits</h3><p>Excluded items include self-employment, dividends, capital gains, alternative minimum tax, foreign tax or reporting, benefit clawbacks, special filing situations and account penalties. Refundable benefits and credits outside the listed fields require manual entry. Results may differ from your return due to rounding or credit ordering. Verify eligibility, unused claims and contribution room with the CRA.</p>'+
- '<h3>Saving and privacy</h3><p>Each year saves separately to the shared database. All loft budget members can edit the tax figures. Calculations run in this browser. Use Plan options to export a backup. Backups contain unencrypted amounts.</p>'+
+ '<h3>Saving and privacy</h3><p>Each person and tax year saves separately to the shared database. All loft budget members can edit the tax figures. Calculations run in this browser. Use Plan options to export a backup. Backups contain unencrypted amounts.</p>'+
  '<h3>Reference links · reviewed December 2026</h3>'+links.map(([name,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+name+' ↗</a>').join(' '));
 }
 function confirmPlan(title,body,action,label){
- txt('question',title);txt('consequence',body);txt('proceed',label);actionPending=action;$('confirm').showModal();
+ txt('question',personName()+' · '+title);txt('consequence',body);txt('proceed',label);actionPending=action;$('confirm').showModal();
 }
 function commit(next,goHome=false){
   s=next;fillInputs();persist();
@@ -928,15 +977,15 @@ function commit(next,goHome=false){
 }
 function exportPlan(){
  const blob=new Blob([JSON.stringify({format:'bc-tax-planner/1',year,inputs:s},null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Tax-plan-'+year+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Tax-plan-'+personName().replace(/[^a-zA-Z0-9-]/g,'_')+'-'+year+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
 $('import').addEventListener('change',async e=>{
- const file=e.target.files[0];if(!file)return;e.target.value='';
+ const targetProfile=profile,targetSession=generation;const file=e.target.files[0];if(!file)return;e.target.value='';
  try{
    if(file.size>64000)throw Error();
    const data=JSON.parse(await file.text());
    if(data.format!=='bc-tax-planner/1'||![2026,2027].includes(data.year))throw Error();
-   const inputs=sanitise(data.inputs);
+   if(!ready||targetProfile!==profile||targetSession!==generation||switching)return;const inputs=sanitise(data.inputs);
    confirmPlan('Import the '+data.year+' plan?','This replaces the inputs for '+data.year+' for everyone with access. Other years are unchanged.',()=>{year=data.year;commit(inputs,true);tell('Imported the '+year+' plan.')},'Import');
  }catch{tell('Choose an unmodified JSON plan exported by this dashboard. Your inputs have not changed.')}
 });
